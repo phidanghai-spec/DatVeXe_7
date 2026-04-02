@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35327.3
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DatVeXe", "DatVeXe\DatVeXe.csproj", "{ABFD1180-2DD0-4F45-A86F-22F379DA55DD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DatVeXe.Tests", "DatVeXe.Tests\DatVeXe.Tests.csproj", "{725AB770-1493-40A5-AAEA-4B1BDC212737}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{ABFD1180-2DD0-4F45-A86F-22F379DA55DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{ABFD1180-2DD0-4F45-A86F-22F379DA55DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{ABFD1180-2DD0-4F45-A86F-22F379DA55DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{ABFD1180-2DD0-4F45-A86F-22F379DA55DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{725AB770-1493-40A5-AAEA-4B1BDC212737}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{725AB770-1493-40A5-AAEA-4B1BDC212737}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{725AB770-1493-40A5-AAEA-4B1BDC212737}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{725AB770-1493-40A5-AAEA-4B1BDC212737}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {291E5757-43C6-4717-9C0C-94C128CC135F}
+	EndGlobalSection
+EndGlobal

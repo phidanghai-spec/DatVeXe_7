@@ -1,0 +1,185 @@
+﻿
+
+@model IEnumerable<DatVeXe.Models.ChuyenXe>
+@{
+    ViewData["Title"] = "Trang chủ"; // Đặt tiêu đề cho trang này
+}
+
+<div class="main-content">
+    <div class="flash-sale-banner">
+        <div class="flash-sale-content">
+            <div class="sale-title">Hè Rực Rỡ | 12h đến 14h</div>
+            <div class="sale-main">
+                FLASH SALE HẾT CỖ <span class="sale-discount">50%</span>
+            </div>
+            <div style="margin-top: 10px; color: white; font-size: 16px;">
+                Vexere - Cam kết hoàn 150% nếu nhà xe không cung cấp dịch vụ vận chuyển 🔥 ⚡
+            </div>
+        </div>
+    </div>
+
+    <div class="search-section">
+        <div class="transport-tabs">
+            <button class="tab active">
+                🚌 Xe khách
+                <span class="badge">20%</span>
+            </button>
+            <button class="tab">
+                ✈️ Máy bay
+            </button>
+            <button class="tab">
+                🚄 Tàu hòa
+            </button>
+            <button class="tab">
+                🚗 Thuê xe
+                <span class="badge">Mới</span>
+            </button>
+        </div>
+
+        <form class="search-form" method="get" action="@Url.Action("Search", "Home")" style="position: relative;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                <button type="button" id="filter-toggle" style="background: none; border: none; font-size: 24px; cursor: pointer; display: flex; align-items: center;">
+                    <span style="font-size: 22px;">⚙️</span>
+                    <span style="margin-left: 4px; font-size: 16px;">Lọc</span>
+                </button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Nơi xuất phát</label>
+                <input type="text" name="diemDi" class="form-input" placeholder="Chọn điểm đi">
+            </div>
+            <button type="button" class="swap-btn" onclick="swapLocations()">⇄</button>
+            <div class="form-group">
+                <label class="form-label">Nơi đến</label>
+                <input type="text" name="diemDen" class="form-input" placeholder="Chọn điểm đến">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Ngày đi</label>
+                <input type="date" name="ngayDi" class="form-input">
+            </div>
+            <button type="submit" class="search-btn">Tìm kiếm</button>
+            <!-- Dropdown lọc nâng cao -->
+            <div id="filter-dropdown" style="display: none; position: absolute; right: -10px; top: 50px; background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 16px; z-index: 1000; min-width: 220px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
+                <div id="advanced-filter-form">
+                    <div style="margin-bottom: 8px;">
+                        <label>Giá vé từ</label>
+                        <input type="number" id="giaMin" min="0" step="1000" class="form-control" style="width: 100%;" />
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <label>Giá vé đến</label>
+                        <input type="number" id="giaMax" min="0" step="1000" class="form-control" style="width: 100%;" />
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <label>Ngày đi</label>
+                        <input type="date" id="ngayDi" class="form-control" style="width: 100%;" />
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <label>Điểm đi</label>
+                        <input type="text" id="diemDi" class="form-control" style="width: 100%;" />
+                    </div>
+                    <div style="margin-bottom: 8px;">
+                        <label>Điểm đến</label>
+                        <input type="text" id="diemDen" class="form-control" style="width: 100%;" />
+                    </div>
+                    <button type="button" id="btn-advanced-filter" class="search-btn" style="width: 100%; margin-top: 8px;">Lọc chuyến xe</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    @if (ViewBag.IsSearchResult ?? false)
+    {
+        <div class="section-title">Kết quả tìm kiếm</div>
+        <div class="routes-grid">
+            @if (!Model.Any())
+            {
+                <div>Không tìm thấy chuyến xe phù hợp.</div>
+            }
+            else
+            {
+                foreach (var trip in Model)
+                {
+                    <a href="@Url.Action("Book", "Ticket", new { maChuyen = trip.MaChuyen })" class="route-card" style="text-decoration:none;">
+                        <div class="route-image"></div>
+                        <div class="route-info">
+                            <div class="route-name">
+                                @(trip.TuyenXe != null ? trip.TuyenXe.DiemDi + " - " + trip.TuyenXe.DiemDen : "Chưa có tuyến")
+                            </div>
+                            <div class="route-price">
+                                Từ @string.Format("{0:N0}đ", trip.Gia)
+                            </div>
+                        </div>
+                    </a>
+                }
+            }
+        </div>
+    }
+    else
+    {
+        <div class="section-title">Tuyến đường phổ biến</div>
+        <div class="routes-grid">
+            @foreach (var trip in Model)
+            {
+                <a href="@Url.Action("Book", "Ticket", new { maChuyen = trip.MaChuyen })" class="route-card" style="text-decoration:none;">
+                    <div class="route-image"></div>
+                    <div class="route-info">
+                        <div class="route-name">
+                            @(trip.TuyenXe != null ? trip.TuyenXe.DiemDi + " - " + trip.TuyenXe.DiemDen : "Chưa có tuyến")
+                        </div>
+                        <div class="route-price">
+                            Từ @string.Format("{0:N0}đ", trip.Gia)
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">✅</div>
+                <div>Chắc chắn có chỗ</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎧</div>
+                <div>Hỗ trợ 24/7</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <div>Nhiều ưu đãi</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💰</div>
+                <div>Thanh toán đa dạng</div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // Toggle dropdown lọc nâng cao
+    document.getElementById('filter-toggle').onclick = function () {
+        var dropdown = document.getElementById('filter-dropdown');
+        dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+    };
+    // Đóng dropdown khi click ra ngoài
+    document.addEventListener('click', function (e) {
+        var dropdown = document.getElementById('filter-dropdown');
+        var toggle = document.getElementById('filter-toggle');
+        if (dropdown && toggle && !dropdown.contains(e.target) && !toggle.contains(e.target)) {
+            dropdown.style.display = 'none';
+        }
+    });
+    // Xử lý nút lọc nâng cao
+    document.getElementById('btn-advanced-filter').onclick = function () {
+        var params = [];
+        var giaMin = document.getElementById('giaMin').value;
+        var giaMax = document.getElementById('giaMax').value;
+        var ngayDi = document.getElementById('ngayDi').value;
+        var diemDi = document.getElementById('diemDi').value;
+        var diemDen = document.getElementById('diemDen').value;
+        if (giaMin) params.push('giaMin=' + encodeURIComponent(giaMin));
+        if (giaMax) params.push('giaMax=' + encodeURIComponent(giaMax));
+        if (ngayDi) params.push('ngayDi=' + encodeURIComponent(ngayDi));
+        if (diemDi) params.push('diemDi=' + encodeURIComponent(diemDi));
+        if (diemDen) params.push('diemDen=' + encodeURIComponent(diemDen));
+        window.location.href = '/ChuyenXe/Filter?' + params.join('&');
+    };
+</script>

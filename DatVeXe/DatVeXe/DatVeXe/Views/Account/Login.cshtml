@@ -1,0 +1,34 @@
+﻿@model DatVeXe.Models.User
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="main-content" style="max-width: 500px; margin: 50px auto; background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; color: #1976D2; margin-bottom: 25px;">Đăng nhập</h2>
+
+    @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger", style = "color: red; margin-bottom: 15px; display: block;" })
+
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label for="Username" style="display: block; color: #666; font-size: 14px; margin-bottom: 8px;">Tên đăng nhập:</label>
+            @Html.TextBoxFor(m => m.Username, new { @class = "form-input", placeholder = "Nhập tên đăng nhập" })
+            @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger", style = "color: red; font-size: 12px;" })
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label for="Password" style="display: block; color: #666; font-size: 14px; margin-bottom: 8px;">Mật khẩu:</label>
+            @Html.PasswordFor(m => m.Password, new { @class = "form-input", placeholder = "Nhập mật khẩu" })
+            @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger", style = "color: red; font-size: 12px;" })
+        </div>
+
+        <button type="submit" class="search-btn" style="width: 100%; padding: 12px; font-size: 18px; border-radius: 10px;">Đăng nhập</button>
+    }
+    
+    <p style="text-align: center; margin-top: 20px; font-size: 14px;">
+        Chưa có tài khoản? @Html.ActionLink("Đăng ký ngay", "Register", "Account")
+    </p>
+</div>

@@ -1,0 +1,194 @@
+﻿@{
+    ViewBag.Title = "Cổng thanh toán VNPay";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    // Thay link QR bên dưới bằng QR thật của bạn hoặc link động
+        ViewBag.Title = "Cổng thanh toán VNPay";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+        var qrUrl = Url.Content("~/Content/images/myqr.jpg"); // <-- Đường dẫn nội bộ đến ảnh QR của bạn
+        var orderId = ViewBag.OrderId ?? "123456789";
+        var provider = ViewBag.Provider ?? "Vexere";
+        var amount = ViewBag.TongTien ?? 109000;
+        var description = ViewBag.Description ?? "Đặt vé xe";
+
+        // Lấy dữ liệu từ Session
+        var selectedSeats = Session["SelectedSeats"] as List<string> ?? new List<string>();
+        var maChuyen = Session["MaChuyen"]?.ToString() ?? "";
+    }
+}
+<style>
+    body {
+        background: #fdf6fa;
+    }
+
+    .vnpay-container {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 80vh;
+        padding: 40px 0;
+    }
+
+    .vnpay-info, .vnpay-qr {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+        padding: 32px 28px;
+    }
+
+    .vnpay-info {
+        width: 340px;
+        margin-right: 32px;
+    }
+
+    .vnpay-qr {
+        width: 420px;
+        text-align: center;
+        background: linear-gradient(135deg, #1976d2 0%, #e30613 100%);
+        color: #fff;
+        position: relative;
+    }
+
+    .vnpay-logo {
+        display: flex;
+        align-items: center;
+        margin-bottom: 24px;
+    }
+
+        .vnpay-logo img {
+            height: 40px;
+            margin-right: 12px;
+        }
+
+    .vnpay-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+
+    .vnpay-label {
+        color: #888;
+        font-size: 15px;
+        margin-bottom: 2px;
+    }
+
+    .vnpay-value {
+        font-weight: 600;
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+
+    .vnpay-amount {
+        font-size: 2rem;
+        color: #e30613;
+        font-weight: bold;
+        margin: 18px 0 0 0;
+    }
+
+    .vnpay-qr-box {
+        background: #fff;
+        border-radius: 18px;
+        padding: 18px 18px 8px 18px;
+        margin: 0 auto 18px auto;
+        display: inline-block;
+    }
+
+        .vnpay-qr-box img {
+            width: 240px;
+            height: 240px;
+            border-radius: 12px;
+        }
+
+    .vnpay-qr-note {
+        color: #fff;
+        font-size: 16px;
+        margin-bottom: 18px;
+    }
+
+    .vnpay-btn {
+        background: #fff;
+        color: #e30613;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 32px;
+        font-size: 18px;
+        font-weight: 600;
+        margin-top: 18px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .vnpay-btn:hover {
+            background: #f8d7da;
+        }
+
+    .vnpay-expire {
+        background: #fff0f3;
+        color: #e30613;
+        border-radius: 10px;
+        padding: 10px 0;
+        margin-top: 18px;
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    @@media (max-width: 900px) {
+        .vnpay-container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .vnpay-info {
+            margin-right: 0;
+            margin-bottom: 24px;
+        }
+    }
+</style>
+<div class="vnpay-container">
+    <div class="vnpay-info">
+        <div class="vnpay-logo">
+            <img src="~/Content/images/Logo-VNPAY-QR-.jpg" alt="VNPay" />
+            <span class="vnpay-title">Cổng thanh toán VNPay</span>
+        </div>
+        <div class="vnpay-label">Nhà cung cấp</div>
+        <div class="vnpay-value">@provider</div>
+        <div class="vnpay-label">Mã đơn hàng</div>
+        <div class="vnpay-value">@orderId</div>
+        <div class="vnpay-label">Mô tả</div>
+        <div class="vnpay-value">@description</div>
+        <div class="vnpay-label">Số tiền</div>
+        <div class="vnpay-amount">@String.Format("{0:N0}đ", amount)</div>
+        <div class="vnpay-expire">
+            Đơn hàng sẽ hết hạn sau:<br />
+            <span id="vnpay-min">14</span> Phút <span id="vnpay-sec">59</span> Giây
+        </div>
+    </div>
+    <div class="vnpay-qr">
+        <div style="margin-bottom:18px;">
+            <img src="~/Content/images/Logo-VNPAY-QR-.jpg" alt="VNPay" style="height:36px;" />
+        </div>
+        <div class="vnpay-qr-note">Quét mã QR để thanh toán</div>
+        <div class="vnpay-qr-box">
+            <img src="@qrUrl" alt="QR VNPay" />
+        </div>
+        <div style="margin:12px 0 0 0;font-size:15px;">
+            Sử dụng <b>App VNPay</b> hoặc <b>ứng dụng ngân hàng</b> để quét mã
+        </div>
+        <form method="post" action="@Url.Action("FakeVNPayConfirm", "Ticket")">
+            @Html.AntiForgeryToken()
+
+            <!-- Truyền dữ liệu qua hidden inputs để backup session -->
+            <input type="hidden" name="selectedSeatsJson" value="@System.Web.HttpUtility.JavaScriptStringEncode(string.Join(",", selectedSeats))" />
+            <input type="hidden" name="maChuyen" value="@System.Web.HttpUtility.HtmlAttributeEncode(maChuyen)" />
+
+            <button type="submit" class="vnpay-btn">Xác nhận đã thanh toán</button>
+        </form>
+    </div>
+</div>
+<script>
+    // Đếm ngược thời gian hết hạn đơn hàng
+    var min = 14, sec = 59;
+    setInterval(function () {
+        if (sec === 0) { if (min > 0) { min--; sec = 59; } }
+        else { sec--; }
+        document.getElementById('vnpay-min').innerText = min;
+        document.getElementById('vnpay-sec').innerText = sec < 10 ? '0' + sec : sec;
+    }, 1000);</script>

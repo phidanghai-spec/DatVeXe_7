@@ -1,0 +1,137 @@
+@model DatVeXe.Models.DonDatVeViewModel
+@{
+    ViewBag.Title = "Chi Tiết Đặt Vé";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="main-content" style="padding:20px; max-width:800px; margin:0 auto;">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px;">
+        @Html.ActionLink("← Quay lại", "Index", "DatVe", null, new { style = "color:#666; text-decoration:none; font-size:14px;" })
+        <h2 style="color:#1976D2; margin:0;">🎫 Chi Tiết Vé: <span style="font-family:monospace;">@Model.MaVe</span></h2>
+    </div>
+
+    <div style="background:#fff; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.08); overflow:hidden;">
+
+        @* Thông tin vé *@
+        <div style="background:#1976D2; color:#fff; padding:16px 20px;">
+            <div style="font-size:18px; font-weight:700;">🎟 Vé #@Model.MaVe</div>
+            <div style="font-size:13px; opacity:0.85; margin-top:4px;">
+                Ngày đặt: @(Model.ThoiGianDatVe.HasValue ? Model.ThoiGianDatVe.Value.ToString("dd/MM/yyyy HH:mm") : "—")
+            </div>
+        </div>
+
+        <div style="padding:24px; display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+
+            @* Thông tin khách hàng *@
+            <div style="background:#f8f9fa; border-radius:10px; padding:16px;">
+                <div style="font-weight:700; color:#1976D2; margin-bottom:12px; font-size:15px;">👤 Khách Hàng</div>
+                <table style="width:100%; font-size:14px; border-collapse:collapse;">
+                    <tr>
+                        <td style="color:#888; padding:6px 0; width:40%;">Mã KH</td>
+                        <td style="font-weight:600; padding:6px 0;">@Model.MaKH</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888; padding:6px 0;">Họ tên</td>
+                        <td style="font-weight:600; padding:6px 0;">@Model.TenKhachHang</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888; padding:6px 0;">SĐT</td>
+                        <td style="padding:6px 0;">@Model.SDT</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888; padding:6px 0;">Email</td>
+                        <td style="padding:6px 0; word-break:break-all;">@Model.Email</td>
+                    </tr>
+                </table>
+            </div>
+
+            @* Thông tin chuyến xe *@
+            <div style="background:#f8f9fa; border-radius:10px; padding:16px;">
+                <div style="font-weight:700; color:#1976D2; margin-bottom:12px; font-size:15px;">🚌 Chuyến Xe</div>
+                <table style="width:100%; font-size:14px; border-collapse:collapse;">
+                    <tr>
+                        <td style="color:#888; padding:6px 0; width:40%;">Mã chuyến</td>
+                        <td style="font-family:monospace; font-weight:600; padding:6px 0;">@Model.MaChuyen</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888; padding:6px 0;">Tuyến</td>
+                        <td style="padding:6px 0;">
+                            <span style="background:#e3f2fd; color:#1976D2; padding:3px 8px; border-radius:12px; font-size:13px;">@Model.TuyenXe</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888; padding:6px 0;">Ngày đi</td>
+                        <td style="font-weight:600; padding:6px 0;">@(Model.NgayDi.HasValue ? Model.NgayDi.Value.ToString("dd/MM/yyyy") : "—")</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888; padding:6px 0;">Giờ khởi hành</td>
+                        <td style="font-weight:600; padding:6px 0;">@(Model.GioKhoiHanh.HasValue ? Model.GioKhoiHanh.Value.ToString(@"hh\:mm") : "—")</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888; padding:6px 0;">Số ghế</td>
+                        <td style="padding:6px 0;">
+                            <span style="background:#fff3e0; color:#e65100; padding:3px 10px; border-radius:12px; font-weight:700;">@Model.SoGhe</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888; padding:6px 0;">Giá vé</td>
+                        <td style="font-weight:700; color:#388e3c; font-size:16px; padding:6px 0;">@string.Format("{0:N0}đ", Model.GiaVe)</td>
+                    </tr>
+                </table>
+            </div>
+
+            @* Thông tin thanh toán *@
+            <div style="background:#f8f9fa; border-radius:10px; padding:16px;">
+                <div style="font-weight:700; color:#1976D2; margin-bottom:12px; font-size:15px;">💳 Thanh Toán</div>
+                <table style="width:100%; font-size:14px; border-collapse:collapse;">
+                    <tr>
+                        <td style="color:#888; padding:6px 0; width:40%;">Mã TT</td>
+                        <td style="font-family:monospace; padding:6px 0;">@(Model.MaTT ?? "—")</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888; padding:6px 0;">Phương thức</td>
+                        <td style="padding:6px 0;">@(Model.PhuongThucThanhToan ?? "Chưa thanh toán")</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888; padding:6px 0;">Ngày TT</td>
+                        <td style="padding:6px 0;">@(Model.NgayThanhToan.HasValue ? Model.NgayThanhToan.Value.ToString("dd/MM/yyyy") : "—")</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888; padding:6px 0;">Trạng thái</td>
+                        <td style="padding:6px 0;">
+                            @if (!string.IsNullOrEmpty(Model.TrangThaiThanhToan))
+                            {
+                                <span style="background:#d4edda; color:#155724; padding:3px 10px; border-radius:12px; font-size:13px; font-weight:600;">@Model.TrangThaiThanhToan</span>
+                            }
+                            else
+                            {
+                                <span style="background:#fff3cd; color:#856404; padding:3px 10px; border-radius:12px; font-size:13px;">Chưa xác nhận</span>
+                            }
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            @* Nhân viên phụ trách *@
+            <div style="background:#f8f9fa; border-radius:10px; padding:16px;">
+                <div style="font-weight:700; color:#1976D2; margin-bottom:12px; font-size:15px;">👷 Nhân Viên Phụ Trách</div>
+                <table style="width:100%; font-size:14px; border-collapse:collapse;">
+                    <tr>
+                        <td style="color:#888; padding:6px 0; width:40%;">Mã NV</td>
+                        <td style="font-family:monospace; padding:6px 0;">@(Model.MaNV ?? "—")</td>
+                    </tr>
+                    <tr>
+                        <td style="color:#888; padding:6px 0;">Họ tên</td>
+                        <td style="font-weight:600; padding:6px 0;">@(Model.TenNhanVien ?? "—")</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        @* Nút hành động *@
+        <div style="padding:16px 24px; border-top:1px solid #f0f0f0; display:flex; gap:12px;">
+            @Html.ActionLink("✏️ Sửa vé này", "Edit", "DatVe", new { id = Model.MaVe }, new { @class = "search-btn", style = "text-decoration:none; padding:10px 20px;" })
+            @Html.ActionLink("← Quay lại danh sách", "Index", "DatVe", null, new { style = "padding:10px 20px; border:1px solid #ccc; border-radius:8px; color:#666; text-decoration:none;" })
+        </div>
+    </div>
+</div>

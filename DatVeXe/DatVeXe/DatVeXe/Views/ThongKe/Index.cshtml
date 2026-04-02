@@ -1,0 +1,77 @@
+﻿@{
+    ViewBag.Title = "Thống Kê & Báo Cáo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">�� Thống Kê & Báo Cáo</h2>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">🎫 Báo Cáo Vé</h3>
+                    <p class="card-text">Thống kê số lượng vé theo tuyến và ngày</p>
+                    <a href="@Url.Action("BaoCaoVe", "ThongKe")" class="btn btn-primary">
+                        Xem Báo Cáo
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">💰 Báo Cáo Doanh Thu</h3>
+                    <p class="card-text">Thống kê doanh thu theo ngày/tháng</p>
+                    <a href="@Url.Action("BaoCaoDoanhThu", "ThongKe")" class="btn btn-success">
+                        Xem Báo Cáo
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <h3 class="card-title">📋 Danh Sách Vé Ngày</h3>
+                    <p class="card-text">Danh sách vé đặt theo ngày cụ thể</p>
+                    <a href="@Url.Action("DanhSachVeNgay", "ThongKe")" class="btn btn-info">
+                        Xem Danh Sách
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="alert alert-info">
+                <h5>📝 Hướng dẫn sử dụng:</h5>
+                <ul class="mb-0">
+                    <li><strong>Báo Cáo Vé:</strong> Xem số lượng vé đã đặt theo từng tuyến và ngày</li>
+                    <li><strong>Báo Cáo Doanh Thu:</strong> Thống kê doanh thu theo ngày hoặc tháng</li>
+                    <li><strong>Danh Sách Vé Ngày:</strong> Xem chi tiết các vé đã đặt trong ngày cụ thể</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s;
+        border: 1px solid #ddd;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+    .btn {
+        border-radius: 20px;
+        padding: 10px 20px;
+        font-weight: 500;
+    }
+</style>

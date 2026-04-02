@@ -1,0 +1,43 @@
+﻿@model DatVeXe.Models.TuyenXe
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>TuyenXe</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.DiemDi)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DiemDi)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DiemDen)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DiemDen)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.KhoangCach)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.KhoangCach)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MaTuyen }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

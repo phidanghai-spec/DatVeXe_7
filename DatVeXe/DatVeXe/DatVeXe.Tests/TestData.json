@@ -1,0 +1,47 @@
+{
+  "baseUrl": "http://localhost:5000",
+  "adminUser": {
+    "username": "admin",
+    "password": "adminpassword"
+  },
+  "customerUser": {
+    "username": "duy",
+    "password": "12345678",
+    "fullName": "Tran Dang Duy",
+    "phone": "0901234567",
+    "email": "duy@gmail.com",
+    "maKH": "SEED-KH-01"
+  },
+  "sampleTrips": [
+    {
+      "maChuyen": "SEED-CHU-01",
+      "diemDi": "Ha Noi",
+      "diemDen": "Hai Phong",
+      "ngayDi": "2026-12-25",
+      "gia": 150000,
+      "soGheTrong": 40
+    },
+    {
+      "maChuyen": "SEED-CHU-02",
+      "diemDi": "Ha Noi",
+      "diemDen": "Da Nang",
+      "ngayDi": "2026-12-26",
+      "gia": 400000,
+      "soGheTrong": 45
+    },
+    {
+      "maChuyen": "SEED-CHU-03",
+      "diemDi": "Da Nang",
+      "diemDen": "TP Ho Chi Minh",
+      "ngayDi": "2026-12-27",
+      "gia": 500000,
+      "soGheTrong": 50
+    }
+  ],
+  "sampleVe": {
+    "maVe": "SEED-VE-01",
+    "maChuyen": "SEED-CHU-01",
+    "soGhe": "5",
+    "maTT": "SEED-TT-01"
+  }
+}

@@ -1,0 +1,19 @@
+﻿@model DatVeXe.Models.TuyenXe
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-group">
+        @Html.LabelFor(m => m.DiemDi)
+        @Html.TextBoxFor(m => m.DiemDi, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.DiemDen)
+        @Html.TextBoxFor(m => m.DiemDen, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(m => m.KhoangCach)
+        @Html.TextBoxFor(m => m.KhoangCach, new { @class = "form-control" })
+    </div>
+    <button type="submit" class="btn btn-primary">Tạo tuyến xe</button>
+}

@@ -1,0 +1,109 @@
+﻿AdminDashBoard
+
+@model IEnumerable<DatVeXe.Models.ChuyenXe>
+@{
+    ViewBag.Title = "Bảng điều khiển Admin";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Sử dụng layout chính của bạn
+}
+
+<div class="main-content">
+    <div class="flash-sale-banner">
+        <div class="flash-sale-content">
+            <div class="sale-title">Hè Rực Rỡ | 12h đến 14h</div>
+            <div class="sale-main">
+                FLASH SALE HẾT CỖ <span class="sale-discount">50%</span>
+            </div>
+            <div style="margin-top: 10px; color: white; font-size: 16px;">
+                Vexere - Cam kết hoàn 150% nếu nhà xe không cung cấp dịch vụ vận chuyển 🔥 ⚡
+            </div>
+        </div>
+    </div>
+
+    <div class="search-section">
+        <div class="transport-tabs">
+            <button class="tab active">
+                🚌 Xe khách
+                <span class="badge">20%</span>
+            </button>
+            <button class="tab">
+                ✈️ Máy bay
+            </button>
+            <button class="tab">
+                🚄 Tàu hòa
+            </button>
+            <button class="tab">
+                🚗 Thuê xe
+                <span class="badge">Mới</span>
+            </button>
+        </div>
+
+        <form class="admin-search-form">
+            <div class="form-group">
+                <label class="form-label">Nơi xuất phát</label>
+                <input type="text" name="adminDiemDi" class="form-input" value="An Giang" placeholder="Chọn điểm đi">
+            </div>
+
+            <button type="button" class="swap-btn" onclick="swapLocations()">
+                ⇄
+            </button>
+
+            <div class="form-group">
+                <label class="form-label">Nơi đến</label>
+                <input type="text" name="adminDiemDen" class="form-input" value="Sài Gòn" placeholder="Chọn điểm đến">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Ngày đi</label>
+                <input type="date" name="adminNgayDi" class="form-input" value="2025-06-24">
+            </div>
+
+            <div class="form-group">
+                <button type="button" class="form-input" style="background: #f9f9f9; border: 2px dashed #ddd; cursor: pointer;">
+                    + Thêm ngày về
+                </button>
+            </div>
+
+            <button type="button" class="search-btn">
+                Tìm kiếm
+            </button>
+        </form>
+    </div>
+    <div class="popular-routes">
+        <div class="section-title">Tuyến đường phổ biến</div>
+        <div class="routes-grid">
+            @foreach (var trip in Model)
+            {
+                <a href="@Url.Action("Book", "Ticket", new { maChuyen = trip.MaChuyen })" class="route-card" style="text-decoration:none;">
+                    <div class="route-image"></div>
+                    <div class="route-info">
+                        <div class="route-name">
+                            @(trip.TuyenXe != null ? trip.TuyenXe.DiemDi + " - " + trip.TuyenXe.DiemDen : "Chưa có tuyến")
+                        </div>
+                        <div class="route-price">
+                            Từ @string.Format("{0:N0}đ", trip.Gia)
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <div class="feature-icon">✅</div>
+            <div>Chắc chắn có chỗ</div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">🎧</div>
+            <div>Hỗ trợ 24/7</div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">🎯</div>
+            <div>Nhiều ưu đãi</div>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">💰</div>
+            <div>Thanh toán đa dạng</div>
+        </div>
+    </div>
+</div>

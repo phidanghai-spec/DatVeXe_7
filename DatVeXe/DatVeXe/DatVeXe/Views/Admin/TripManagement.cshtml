@@ -1,0 +1,445 @@
+﻿@model IEnumerable<DatVeXe.Models.ChuyenXe>
+@{
+    ViewBag.Title = "Quản lý chuyến xe";
+}
+
+<style>
+    .management-container {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    .management-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        padding: 2.5rem;
+        margin: 2rem auto;
+        max-width: 1200px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .management-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+    }
+
+    .page-title {
+        color: #2c3e50;
+        font-size: 2.2rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 2rem;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .page-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 2px;
+    }
+
+    .bus-icon {
+        font-size: 2rem;
+        color: #667eea;
+    }
+
+    .alert-success-custom {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 1rem 1.5rem;
+        margin-bottom: 2rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        animation: slideInDown 0.5s ease-out;
+    }
+
+    @@keyframes slideInDown {
+        from {
+            transform: translateY(-20px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
+    .add-trip-section {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .btn-add-trip {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        border: none;
+        color: white;
+        padding: 12px 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 200px;
+        justify-content: center;
+    }
+
+    .btn-add-trip:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border: 1px solid #e9ecef;
+    }
+
+    .table-custom {
+        margin: 0;
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .table-custom thead th {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        color: white;
+        font-weight: 600;
+        text-align: center;
+        padding: 1rem 0.75rem;
+        font-size: 0.9rem;
+        border: none;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .table-custom tbody td {
+        padding: 1rem 0.75rem;
+        text-align: center;
+        border-bottom: 1px solid #e9ecef;
+        vertical-align: middle;
+        font-size: 0.9rem;
+    }
+
+    .table-custom tbody tr {
+        transition: all 0.3s ease;
+    }
+
+    .table-custom tbody tr:hover {
+        background: linear-gradient(45deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+        transform: scale(1.01);
+    }
+
+    .table-custom tbody tr:nth-child(even) {
+        background: #f8f9fa;
+    }
+
+    .table-custom tbody tr:nth-child(even):hover {
+        background: linear-gradient(45deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+    }
+
+    .badge-status {
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .badge-active {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        color: white;
+    }
+
+    .badge-inactive {
+        background: linear-gradient(45deg, #6c757d, #495057);
+        color: white;
+    }
+
+    .btn-action {
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        margin: 0.2rem;
+    }
+
+    .btn-edit {
+        background: linear-gradient(45deg, #17a2b8, #20c997);
+        color: white;
+    }
+
+    .btn-edit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(23, 162, 184, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-delete {
+        background: linear-gradient(45deg, #dc3545, #e83e8c);
+        color: white;
+    }
+
+    .btn-delete:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
+    }
+
+    .price-display {
+        font-weight: 600;
+        color: #28a745;
+    }
+
+    .route-info {
+        background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        padding: 0.5rem 1rem;
+        border-radius: 15px;
+        font-weight: 500;
+        color: #2c3e50;
+        display: inline-block;
+        min-width: 200px;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 3rem;
+        color: #6c757d;
+        font-size: 1.1rem;
+    }
+
+    .no-data i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        color: #dee2e6;
+    }
+
+    .time-display {
+        font-weight: 600;
+        color: #667eea;
+        background: rgba(102, 126, 234, 0.1);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        display: inline-block;
+    }
+
+    .seat-count {
+        background: linear-gradient(45deg, #ffc107, #ff8c00);
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 15px;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    @@media (max-width: 768px) {
+        .management-card {
+            margin: 1rem;
+            padding: 1.5rem;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .table-custom {
+            min-width: 800px;
+        }
+
+        .btn-add-trip {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn-action {
+            width: 80px;
+            justify-content: center;
+        }
+    }
+</style>
+
+<div class="management-container">
+    <div class="management-card">
+        <h2 class="page-title">
+            <span class="bus-icon">🚌</span>
+            Quản lý chuyến xe
+        </h2>
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert-success-custom">
+                <i class="fas fa-check-circle"></i>
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <div class="add-trip-section">
+            <a href="@Url.Action("AddTrip")" class="btn-add-trip">
+                <i class="fas fa-plus"></i>
+                Thêm chuyến xe mới
+            </a>
+        </div>
+
+        <div class="table-container">
+            @if (Model != null && Model.Any())
+            {
+                <table class="table-custom">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-hashtag"></i> Mã chuyến</th>
+                            <th><i class="fas fa-route"></i> Tuyến xe</th>
+                            <th><i class="fas fa-clock"></i> Giờ khởi hành</th>
+                            <th><i class="fas fa-chair"></i> Số ghế</th>
+                            <th><i class="fas fa-money-bill-wave"></i> Giá vé</th>
+                            <th><i class="fas fa-info-circle"></i> Trạng thái</th>
+                            <th><i class="fas fa-cogs"></i> Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@item.MaChuyen</strong>
+                                </td>
+                                <td>
+                                    @if (item.TuyenXe != null)
+                                    {
+                                        <div class="route-info">
+                                            @(item.TuyenXe.DiemDi + " → " + item.TuyenXe.DiemDen)
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            Chưa có tuyến
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="time-display">
+                                        <i class="fas fa-clock"></i>
+                                        @item.GioKhoiHanh
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="seat-count">
+                                        @item.SoLuongGhe ghế
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="price-display">
+                                        @(item.Gia?.ToString("N0") ?? "Chưa có giá") VNĐ
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (item.TrangThai == "Hoạt động")
+                                    {
+                                        <span class="badge-status badge-active">
+                                            <i class="fas fa-check-circle"></i>
+                                            @item.TrangThai
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-status badge-inactive">
+                                            <i class="fas fa-times-circle"></i>
+                                            @item.TrangThai
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="@Url.Action("EditTrip", new { id = item.MaChuyen.Trim() })" class="btn-action btn-edit">
+                                            <i class="fas fa-edit"></i> Sửa
+                                        </a>
+                                        @using (Html.BeginForm("DeleteTrip", "Admin", new { id = item.MaChuyen.Trim() }, FormMethod.Post, new { style = "display:inline" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn-action btn-delete" onclick="return confirm('Bạn có chắc muốn xóa chuyến xe này?')">
+                                                <i class="fas fa-trash"></i> Xóa
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="no-data">
+                    <i class="fas fa-bus"></i>
+                    <div>Chưa có chuyến xe nào</div>
+                    <div style="margin-top: 1rem;">
+                        <a href="@Url.Action("AddTrip")" class="btn-add-trip">
+                            <i class="fas fa-plus"></i>
+                            Thêm chuyến xe đầu tiên
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />

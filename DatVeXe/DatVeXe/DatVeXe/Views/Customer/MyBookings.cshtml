@@ -1,0 +1,357 @@
+﻿@model IEnumerable<DatVeXe.Models.BookingHistoryViewModel>
+@{
+    ViewBag.Title = "Lịch sử đặt vé của tôi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* General Styles */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #E0F2F7 0%, #B2EBF2 100%); /* Light blue gradient */
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+    }
+
+    .bookings-container {
+        max-width: 1000px;
+        margin: 50px auto;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        padding: 40px;
+    }
+
+    .bookings-header {
+        text-align: center;
+        margin-bottom: 40px;
+        color: #00796B; /* Dark teal */
+    }
+
+        .bookings-header h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .bookings-header p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+    /* Ticket Card Styles */
+    .ticket-card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+    }
+
+    .ticket-card {
+        background: #f9f9f9;
+        border: 1px solid #e0e0e0;
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .ticket-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .ticket-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #00BCD4, #00ACC1); /* Cyan gradient */
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+    .ticket-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+        .ticket-header .icon {
+            font-size: 2.2em;
+            color: #00BCD4; /* Cyan */
+            margin-right: 15px;
+        }
+
+        .ticket-header h3 {
+            margin: 0;
+            font-size: 1.4em;
+            color: #333;
+            font-weight: 600;
+        }
+
+    .ticket-details {
+        margin-bottom: 20px;
+    }
+
+        .ticket-details p {
+            margin: 10px 0;
+            font-size: 0.95em;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+            .ticket-details p strong {
+                color: #00796B; /* Dark teal */
+                min-width: 120px; /* Align labels */
+                display: inline-block;
+            }
+
+            .ticket-details p .detail-icon {
+                color: #00BCD4; /* Cyan */
+                font-size: 1.1em;
+            }
+
+    .ticket-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        border-top: 1px dashed #e0e0e0;
+    }
+
+    .price-tag {
+        font-size: 1.3em;
+        font-weight: bold;
+        color: #4CAF50; /* Green */
+    }
+
+    .status-badge {
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .status-booked {
+        background-color: #E8F5E9; /* Light green */
+        color: #2E7D32; /* Dark green */
+        border: 1px solid #A5D6A7;
+    }
+
+    .status-pending {
+        background-color: #FFFDE7; /* Light yellow */
+        color: #FF8F00; /* Orange */
+        border: 1px solid #FFECB3;
+    }
+
+    .status-cancelled {
+        background-color: #FFEBEE; /* Light red */
+        color: #D32F2F; /* Red */
+        border: 1px solid #FFCDD2;
+    }
+
+    /* No Bookings Message */
+    .no-bookings {
+        text-align: center;
+        padding: 50px;
+        background: #f0f8ff; /* Very light blue */
+        border: 1px dashed #bbdefb;
+        border-radius: 15px;
+        color: #666;
+        font-size: 1.1em;
+    }
+
+        .no-bookings .icon {
+            font-size: 4em;
+            color: #90CAF9; /* Light blue */
+            margin-bottom: 20px;
+        }
+
+        .no-bookings .btn-home {
+            margin-top: 30px;
+            background: linear-gradient(135deg, #2196F3, #1976D2); /* Blue gradient */
+            color: white;
+            padding: 12px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+            .no-bookings .btn-home:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+                color: white;
+                text-decoration: none;
+            }
+
+    /* Responsive Design */
+    @@media (max-width: 768px) {
+        .bookings-container {
+            margin: 20px;
+            padding: 20px;
+        }
+
+        .bookings-header h2 {
+            font-size: 2em;
+        }
+
+        .ticket-card-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .ticket-card {
+            padding: 20px;
+        }
+
+        .ticket-header .icon {
+            font-size: 1.8em;
+        }
+
+        .ticket-header h3 {
+            font-size: 1.2em;
+        }
+
+        .ticket-details p {
+            font-size: 0.9em;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+        }
+
+            .ticket-details p strong {
+                min-width: auto;
+            }
+
+        .ticket-footer {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+    }
+</style>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<div class="bookings-container">
+    <div class="bookings-header">
+        <h2><i class="fas fa-ticket-alt"></i> Lịch sử đặt vé của tôi</h2>
+        <p>Xem lại tất cả các chuyến đi bạn đã đặt với chúng tôi.</p>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="ticket-card-grid">
+            @foreach (var ticket in Model)
+            {
+                <div class="ticket-card">
+                    <div class="ticket-header">
+                        <span class="icon">🚌</span>
+                        <h3>@ticket.TripRoute</h3>
+                    </div>
+                    <div class="ticket-details">
+                        <p>
+                            <span class="detail-icon">#</span>
+                            <strong>Mã vé:</strong> @ticket.MaVe
+                        </p>
+                        <p>
+                            <span class="detail-icon">⏰</span>
+                            <strong>Giờ khởi hành:</strong> @ticket.DepartureTime
+                        </p>
+                        <p>
+                            <span class="detail-icon">💺</span>
+                            <strong>Số ghế:</strong> @ticket.SeatNumber
+                        </p>
+                        <p>
+                            <span class="detail-icon">📅</span>
+                            <strong>Ngày đặt:</strong> @(ticket.BookingDate.HasValue ? ticket.BookingDate.Value.ToString("dd/MM/yyyy HH:mm") : "N/A")
+                        </p>
+                    </div>
+                    <div class="ticket-footer">
+                        <span class="price-tag">@((ticket.TicketPrice ?? 0).ToString("N0")) VNĐ</span>
+                        @{
+                            string statusClass = "";
+                            string statusText = ticket.PaymentStatus;
+                            switch (ticket.PaymentStatus)
+                            {
+                                case "Booked":
+                                    statusClass = "status-booked";
+                                    statusText = "Đã đặt";
+                                    break;
+                                case "Pending":
+                                    statusClass = "status-pending";
+                                    statusText = "Đang chờ";
+                                    break;
+                                case "Cancelled":
+                                    statusClass = "status-cancelled";
+                                    statusText = "Đã hủy";
+                                    break;
+                                default:
+                                    statusClass = "status-pending"; // Default for unknown status
+                                    break;
+                            }
+                        }
+                        <span class="status-badge @statusClass">
+                            @if (ticket.PaymentStatus == "Booked")
+                            {
+                                <i class="fas fa-check-circle"></i>
+                            }
+                            else if (ticket.PaymentStatus == "Pending")
+                            {
+                                <i class="fas fa-hourglass-half"></i>
+                            }
+                            else if (ticket.PaymentStatus == "Cancelled")
+                            {
+                                <i class="fas fa-times-circle"></i>
+                            }
+                            @statusText
+                        </span>
+                        <!-- Nút hủy vé -->
+                        <form action="@Url.Action("CancelBooking", "Customer")" method="post" style="display:inline; margin-left:10px;">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="maVe" value="@ticket.MaVe" />
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Bạn chắc chắn muốn hủy vé này?');">Hủy vé</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="no-bookings"> 
+            <div class="icon">😔</div>
+            <h3>Bạn chưa có đặt vé nào.</h3>
+            <p>Hãy tìm kiếm chuyến đi đầu tiên của bạn ngay bây giờ!</p>
+            <a href="@Url.Action("Index", "Home")" class="btn-home">
+                <i class="fas fa-search"></i>
+                Tìm chuyến xe
+            </a>
+        </div>
+    }
+</div>
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />

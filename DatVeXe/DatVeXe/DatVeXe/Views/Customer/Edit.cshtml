@@ -1,0 +1,350 @@
+﻿@model DatVeXe.Models.User
+@{
+    ViewBag.Title = "Chỉnh sửa thông tin tài khoản";
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .edit-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+    }
+
+    .edit-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        position: relative;
+    }
+
+    .edit-header {
+        text-align: center;
+        margin-bottom: 40px;
+        position: relative;
+    }
+
+    .edit-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        color: white;
+        font-weight: bold;
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        position: relative;
+    }
+
+    .edit-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .edit-subtitle {
+        color: #7f8c8d;
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 25px;
+        border-radius: 15px;
+        border-left: 4px solid #667eea;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+        .form-group:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border-left-color: #764ba2;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+    .form-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #667eea;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-icon {
+        font-size: 16px;
+        opacity: 0.8;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid rgba(102, 126, 234, 0.2);
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #2c3e50;
+        background: rgba(255, 255, 255, 0.9);
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+    }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-1px);
+        }
+
+    .validation-message {
+        color: #e74c3c;
+        font-size: 12px;
+        margin-top: 8px;
+        display: block;
+        font-weight: 500;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 30px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 15px 30px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 140px;
+        justify-content: center;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+    .btn-secondary {
+        background: rgba(108, 117, 125, 0.1);
+        color: #6c757d;
+        border: 2px solid rgba(108, 117, 125, 0.2);
+    }
+
+        .btn-secondary:hover {
+            background: rgba(108, 117, 125, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(108, 117, 125, 0.2);
+            color: #6c757d;
+            text-decoration: none;
+        }
+
+    .info-banner {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        text-align: center;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .info-text {
+        font-size: 16px;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    .required-field::after {
+        content: " *";
+        color: #e74c3c;
+        font-weight: bold;
+    }
+
+
+    .back-link {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        color: #667eea;
+        padding: 10px 15px;
+        border-radius: 20px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+        .back-link:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: #667eea;
+            text-decoration: none;
+        }
+
+    .action-button {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 25px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        min-width: 140px;
+        justify-content: center;
+    }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+
+        .action-button.secondary {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        }
+
+            .action-button.secondary:hover {
+                box-shadow: 0 8px 20px rgba(149, 165, 166, 0.4);
+            }
+</style>
+
+<div class="edit-container">
+    <div class="edit-card">
+        <a href="@Url.Action("Profile", "Customer")" class="back-link">
+            ← Quay lại
+        </a>
+
+        <div class="edit-header">
+            <div class="edit-avatar">
+                @(Model.FullName?.Substring(0, 1).ToUpper() ?? "U")
+            </div>
+            <h1 class="edit-title">Chỉnh sửa thông tin</h1>
+            <p class="edit-subtitle">Cập nhật thông tin cá nhân của bạn</p>
+        </div>
+
+        <div class="info-banner">
+            <p class="info-text">
+                ✏️ Vui lòng kiểm tra và cập nhật thông tin chính xác để đảm bảo dịch vụ tốt nhất
+            </p>
+        </div>
+
+        @using (Html.BeginForm("Edit", "Customer", FormMethod.Post, new { @class = "edit-form" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.Id)
+            @Html.HiddenFor(m => m.Username)
+            @Html.HiddenFor(m => m.Password)
+            @Html.HiddenFor(m => m.Role)
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label class="form-label required-field">
+                        <span class="form-icon">👤</span>
+                        Họ và tên
+                    </label>
+                    @Html.TextBoxFor(m => m.FullName, new { @class = "form-control", placeholder = "Nhập họ và tên đầy đủ", required = "required" })
+                    @Html.ValidationMessageFor(m => m.FullName, "", new { @class = "validation-message" })
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required-field">
+                        <span class="form-icon">📧</span>
+                        Email
+                    </label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "example@email.com", type = "email", required = "required" })
+                    @Html.ValidationMessageFor(m => m.Email, "", new { @class = "validation-message" })
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required-field">
+                        <span class="form-icon">📱</span>
+                        Số điện thoại
+                    </label>
+                    @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control", placeholder = "0987654321", type = "tel", required = "required" })
+                    @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "validation-message" })
+                </div>
+
+                <div class="form-group full-width">
+                    <label class="form-label">
+                        <span class="form-icon">📍</span>
+                        Địa chỉ
+                    </label>
+                    @Html.TextBoxFor(m => m.Address, new { @class = "form-control", placeholder = "Nhập địa chỉ chi tiết" })
+                    @Html.ValidationMessageFor(m => m.Address, "", new { @class = "validation-message" })
+                </div>
+            </div>
+
+            <div class="button-group">
+                <a href="@Url.Action("ChangePassword", "Customer")" class="action-button secondary">
+                    🔒 Đổi mật khẩu
+                </a>
+
+                <button type="submit" class="action-button">
+                    💾 Lưu thay đổi
+                </button>
+
+                <a href="@Url.Action("Profile", "Customer")" class="action-button secondary">
+                    ❌ Hủy
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

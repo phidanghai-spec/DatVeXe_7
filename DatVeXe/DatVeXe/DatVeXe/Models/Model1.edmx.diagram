@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d58ba05a210e43c19d4b221f7aaaf634" Name="Diagram1">
+        <EntityTypeShape EntityType="CNPMModel.ChuyenXe" Width="1.5" PointX="3" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CNPMModel.KhachHang" Width="1.5" PointX="3" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CNPMModel.NhanVien" Width="1.5" PointX="3" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CNPMModel.ThanhToan" Width="1.5" PointX="3" PointY="12.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CNPMModel.TuyenXe" Width="1.5" PointX="0.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CNPMModel.Ve" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="CNPMModel.FK__ChuyenXe__MaTuye__2A4B4B5E" ManuallyRouted="false" />
+        <AssociationConnector Association="CNPMModel.FK__Ve__MaChuyen__2F10007B" ManuallyRouted="false" />
+        <AssociationConnector Association="CNPMModel.FK__Ve__MaKH__300424B4" ManuallyRouted="false" />
+        <AssociationConnector Association="CNPMModel.FK__Ve__MaNV__31EC6D26" ManuallyRouted="false" />
+        <AssociationConnector Association="CNPMModel.FK__Ve__MaTT__30F848ED" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

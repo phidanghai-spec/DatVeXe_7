@@ -1,0 +1,480 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif !important;
+    background: linear-gradient(135deg, #4A90E2 0%, #87CEEB 100%);
+    min-height: 100vh;
+}
+
+.header {
+    background: #1976D2;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    background: #FFD700;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #1976D2;
+}
+
+.brand-name {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.promo-text {
+    color: white;
+    font-size: 14px;
+    margin-left: 20px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: white;
+}
+
+.header-btn {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+    .header-btn:hover {
+        background: rgba(255,255,255,0.3);
+    }
+
+.main-content {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.flash-sale-banner {
+    background: linear-gradient(45deg, #FF6B35, #FFD700);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+    .flash-sale-banner::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="20" fill="rgba(255,255,255,0.1)">🎁</text></svg>') repeat;
+        animation: float 20s linear infinite;
+    }
+
+.flash-sale-content {
+    position: relative;
+    z-index: 1;
+}
+
+.sale-title {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.sale-main {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.sale-discount {
+    font-size: 60px;
+    color: #FFD700;
+    text-stroke: 2px white;
+    -webkit-text-stroke: 2px white;
+}
+
+.search-section {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+}
+
+.transport-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.tab {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .tab.active {
+        background: #1976D2;
+        color: white;
+    }
+
+    .tab:not(.active) {
+        background: #f5f5f5;
+        color: #666;
+    }
+
+    .tab:hover:not(.active) {
+        background: #e0e0e0;
+    }
+
+.badge {
+    background: #FF4444;
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 5px;
+}
+
+.search-form {
+    display: flex;
+    gap: 15px;
+    align-items: end;
+}
+
+.form-group {
+    flex: 1;
+}
+
+.form-label {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+    .form-input:focus {
+        outline: none;
+        border-color: #1976D2;
+    }
+
+.swap-btn {
+    background: #f5f5f5;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2px;
+    transition: all 0.3s;
+}
+
+    .swap-btn:hover {
+        background: #e0e0e0;
+        transform: rotate(180deg);
+    }
+
+.search-btn {
+    background: #FFD700;
+    color: #1976D2;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+    .search-btn:hover {
+        background: #FFC107;
+        transform: translateY(-2px);
+    }
+
+.popular-routes {
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.section-title {
+    background: #1976D2;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.routes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.route-card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+    .route-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+.route-image {
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+}
+
+.route-info {
+    padding: 15px;
+    color: white;
+    font-weight: bold;
+}
+
+.route-name {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.route-price {
+    font-size: 14px;
+}
+
+.route-card:nth-child(1) .route-info {
+    background: #E91E63;
+}
+
+.route-card:nth-child(2) .route-info {
+    background: #8D6E63;
+}
+
+.route-card:nth-child(3) .route-info {
+    background: #5C6BC0;
+}
+
+.route-card:nth-child(4) .route-info {
+    background: #FFA726;
+}
+
+.route-card:nth-child(1) .route-image {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23FF9800" width="400" height="300"/><rect fill="%23FF5722" x="0" y="100" width="400" height="100"/><circle fill="%23FFC107" cx="200" cy="150" r="50"/></svg>');
+}
+
+.route-card:nth-child(2) .route-image {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%2300BCD4" width="400" height="300"/><rect fill="%23009688" x="0" y="150" width="400" height="150"/><rect fill="%2304A9F4" x="0" y="0" width="400" height="150"/></svg>');
+}
+
+.route-card:nth-child(3) .route-image {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23673AB7" width="400" height="300"/><rect fill="%239C27B0" x="0" y="100" width="400" height="100"/></svg>');
+}
+
+.route-card:nth-child(4) .route-image {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect fill="%23FF9800" width="400" height="300"/><rect fill="%23F57C00" x="0" y="100" width="400" height="100"/></svg>');
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.feature {
+    text-align: center;
+    color: white;
+}
+
+.feature-icon {
+    background: rgba(255,255,255,0.2);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 20px;
+}
+
+.floating-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.floating-gift {
+    position: absolute;
+    color: rgba(255,255,255,0.1);
+    font-size: 30px;
+    animation: float 15s infinite linear;
+}
+
+@keyframes float { /* Sửa lỗi cú pháp: thiếu @keyframes */
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+    }
+}
+
+.floating-gift:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-gift:nth-child(2) {
+    left: 30%;
+    animation-delay: 3s;
+}
+
+.floating-gift:nth-child(3) {
+    left: 50%;
+    animation-delay: 6s;
+}
+
+.floating-gift:nth-child(4) {
+    left: 70%;
+    animation-delay: 9s;
+}
+
+.floating-gift:nth-child(5) {
+    left: 90%;
+    animation-delay: 12s;
+}
+
+@media (max-width: 768px) { /* Sửa lỗi cú pháp: thiếu @media */
+    .search-form {
+        flex-direction: column;
+    }
+
+    .swap-btn {
+        transform: rotate(90deg);
+        align-self: center;
+    }
+
+    .features {
+        gap: 20px;
+    }
+
+    .routes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-right {
+        display: none;
+    }
+
+    .promo-text {
+        display: none;
+    }
+}
+/* Styles cho Admin Dropdown Menu */
+.admin-menu-container {
+    position: relative;
+    display: inline-block;
+    margin-left: 15px;
+}
+
+.admin-greeting {
+    cursor: pointer;
+    color: #fff;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+    .admin-greeting:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+.admin-dropdown-menu {
+    display: none; /* RẤT QUAN TRỌNG: Dòng này sẽ ẩn menu ban đầu */
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+    list-style: none;
+    padding: 0;
+    margin: 5px 0 0;
+    border-radius: 5px;
+    right: 0;
+}
+
+    .admin-dropdown-menu li a {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        text-align: left;
+        transition: background-color 0.3s;
+    }
+
+        .admin-dropdown-menu li a:hover {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }

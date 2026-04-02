@@ -1,0 +1,472 @@
+@model DatVeXe.Models.ChuyenXe
+@{
+    ViewBag.Title = "Sửa thông tin chuyến xe";
+}
+
+<style>
+    .edit-trip-container {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    .edit-form-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        padding: 2.5rem;
+        margin: 2rem auto;
+        max-width: 900px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .edit-form-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+    }
+
+    .form-title {
+        color: #2c3e50;
+        font-size: 2.2rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 2rem;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .form-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 2px;
+    }
+
+    .edit-icon {
+        font-size: 2rem;
+        color: #667eea;
+    }
+
+    .trip-info-banner {
+        background: linear-gradient(45deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        border-left: 5px solid #667eea;
+    }
+
+    .trip-code {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #667eea;
+        margin-bottom: 0.5rem;
+    }
+
+    .trip-note {
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #34495e;
+        margin-bottom: 0.5rem;
+        display: block;
+        font-size: 1rem;
+    }
+
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+        width: 100%;
+    }
+
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        background: white;
+        outline: none;
+    }
+
+    .form-control:hover {
+        border-color: #667eea;
+        background: white;
+    }
+
+    .form-control.with-icon {
+        padding-left: 2.5rem;
+    }
+
+    .input-icon {
+        position: absolute;
+        top: 50%;
+        left: 15px;
+        transform: translateY(-50%);
+        color: #667eea;
+        z-index: 10;
+    }
+
+    .row-custom {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .col-custom {
+        flex: 1;
+    }
+
+    .status-dropdown {
+        position: relative;
+    }
+
+    .status-dropdown::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 15px;
+        transform: translateY(-50%);
+        width: 12px;
+        height: 12px;
+        background: #667eea;
+        border-radius: 50%;
+        z-index: 10;
+    }
+
+    .status-dropdown select {
+        padding-left: 2.5rem;
+    }
+
+    .btn-container {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-save {
+        background: linear-gradient(45deg, #28a745, #20c997);
+        border: none;
+        color: white;
+        padding: 12px 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 180px;
+        justify-content: center;
+    }
+
+    .btn-save:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+        color: white;
+    }
+
+    .btn-cancel {
+        background: white;
+        border: 2px solid #6c757d;
+        color: #6c757d;
+        padding: 12px 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-width: 180px;
+        justify-content: center;
+    }
+
+    .btn-cancel:hover {
+        background: #6c757d;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(108, 117, 125, 0.3);
+        text-decoration: none;
+    }
+
+    .text-danger {
+        color: #e74c3c !important;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+        display: block;
+        font-weight: 500;
+    }
+
+    .form-control.input-validation-error {
+        border-color: #e74c3c;
+        background: #fff5f5;
+    }
+
+    .validation-summary-errors {
+        background: linear-gradient(45deg, #e74c3c, #c0392b);
+        color: white;
+        border-radius: 12px;
+        padding: 1rem 1.5rem;
+        margin-bottom: 2rem;
+        border: none;
+    }
+
+    .validation-summary-errors ul {
+        margin: 0;
+        padding-left: 1.5rem;
+    }
+
+    .form-section {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        border: 1px solid #e9ecef;
+    }
+
+    .section-title {
+        color: #495057;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .progress-indicator {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 2rem;
+        padding: 1rem;
+        background: rgba(102, 126, 234, 0.1);
+        border-radius: 15px;
+    }
+
+    .progress-step {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #667eea;
+    }
+
+    .progress-text {
+        color: #667eea;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    @@media (max-width: 768px) {
+        .edit-form-card {
+            margin: 1rem;
+            padding: 1.5rem;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .row-custom {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .btn-container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn-save,
+        .btn-cancel {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .trip-info-banner {
+            padding: 1rem;
+        }
+    }
+</style>
+
+<div class="edit-trip-container">
+    <div class="edit-form-card">
+        <h2 class="form-title">
+            <span class="edit-icon">✏️</span>
+            Sửa thông tin chuyến xe
+        </h2>
+
+        <div class="trip-info-banner">
+            <div class="trip-code">
+                <i class="fas fa-id-card"></i>
+                Mã chuyến: @Model.MaChuyen
+            </div>
+            <p class="trip-note">
+                <i class="fas fa-info-circle"></i>
+                Vui lòng cập nhật thông tin chuyến xe một cách chính xác
+            </p>
+        </div>
+
+        <div class="progress-indicator">
+            <div class="progress-step"></div>
+            <div class="progress-step"></div>
+            <div class="progress-step"></div>
+            <span class="progress-text">Đang chỉnh sửa thông tin</span>
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.MaChuyen)
+
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-route"></i>
+                    Thông tin tuyến đường
+                </div>
+
+                <div class="form-group">
+                    <label for="MaTuyen">
+                        <i class="fas fa-map-marker-alt" style="margin-right: 8px; color: #667eea;"></i>
+                        Tuyến xe
+                    </label>
+                    @Html.DropDownListFor(m => m.MaTuyen,
+                         (IEnumerable<SelectListItem>)ViewBag.TuyenXes,
+                         "-- Chọn tuyến xe --",
+                         new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-clock"></i>
+                    Thông tin lịch trình
+                </div>
+
+                <div class="form-group">
+                    <label for="GioKhoiHanh">
+                        <i class="fas fa-clock" style="margin-right: 8px; color: #667eea;"></i>
+                        Giờ khởi hành
+                    </label>
+                    @Html.TextBoxFor(m => m.GioKhoiHanh, new { @class = "form-control", type = "time" })
+                    @Html.ValidationMessageFor(m => m.GioKhoiHanh, "", new { @class = "text-danger" })
+                </div>
+                
+                <div class="form-group">
+                    <label for="NgayDi">
+                        <i class="fas fa-calendar-alt" style="margin-right: 8px; color: #667eea;"></i>
+                        Ngày đi
+                    </label>
+                    <input type="date" name="NgayDi" id="NgayDi" value="@(Model.NgayDi.HasValue ? Model.NgayDi.Value.ToString("yyyy-MM-dd") : "")" class="form-control" />
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-cog"></i>
+                    Thông tin xe và giá vé
+                </div>
+
+                <div class="row-custom">
+                    <div class="col-custom">
+                        <div class="form-group">
+                            <label for="SoLuongGhe">
+                                <i class="fas fa-chair" style="margin-right: 8px; color: #667eea;"></i>
+                                Số lượng ghế
+                            </label>
+                            @Html.TextBoxFor(m => m.SoLuongGhe, new { @class = "form-control", type = "number", min = "1", placeholder = "Ví dụ: 45" })
+                            @Html.ValidationMessageFor(m => m.SoLuongGhe, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="col-custom">
+                        <div class="form-group">
+                            <label for="Gia">
+                                <i class="fas fa-money-bill-wave" style="margin-right: 8px; color: #667eea;"></i>
+                                Giá vé (VNĐ)
+                            </label>
+                            @Html.TextBoxFor(m => m.Gia, new { @class = "form-control", type = "number", min = "0", step = "1000", placeholder = "Ví dụ: 200000" })
+                            @Html.ValidationMessageFor(m => m.Gia, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-info-circle"></i>
+                    Trạng thái chuyến xe
+                </div>
+
+                <div class="form-group">
+                    <label for="TrangThai">
+                        <i class="fas fa-toggle-on" style="margin-right: 8px; color: #667eea;"></i>
+                        Trạng thái
+                    </label>
+                    <div class="status-dropdown">
+                        @Html.DropDownListFor(m => m.TrangThai,
+                             new SelectList(new[] {
+                            new { Value = "Đang chờ", Text = "Đang chờ" },
+                            new { Value = "Sẵn sàng", Text = "Sẵn sàng" },
+                            new { Value = "Đang chạy", Text = "Đang chạy" },
+                            new { Value = "Hoàn thành", Text = "Hoàn thành" },
+                            new { Value = "Hủy", Text = "Hủy" }
+                                 }, "Value", "Text", Model.TrangThai),
+                             "-- Chọn trạng thái --",
+                             new { @class = "form-control" })
+                    </div>
+                    @Html.ValidationMessageFor(m => m.TrangThai, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" class="btn-save">
+                    <i class="fas fa-save"></i>
+                    Lưu thay đổi
+                </button>
+                <a href="@Url.Action("TripManagement")" class="btn-cancel">
+                    <i class="fas fa-arrow-left"></i>
+                    Quay lại
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />

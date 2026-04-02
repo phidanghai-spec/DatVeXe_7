@@ -1,0 +1,167 @@
+﻿@model IEnumerable<DatVeXe.Models.DanhSachVeNgayViewModel>
+@{
+    ViewBag.Title = "Danh Sách Vé Ngày";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h3 class="mb-0">📋 Danh Sách Vé Ngày @ViewBag.Ngay</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Form lọc -->
+                    <form method="get" class="mb-4">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label for="ngay" class="form-label">Chọn ngày:</label>
+                                <input type="date" class="form-control" id="ngay" name="ngay" value="@ViewBag.Ngay">
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label">&nbsp;</label>
+                                <button type="submit" class="btn btn-info w-100">🔍 Xem</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>STT</th>
+                                        <th>Mã Vé</th>
+                                        <th>Khách Hàng</th>
+                                        <th>Số Điện Thoại</th>
+                                        <th>Số Ghế</th>
+                                        <th>Tuyến Xe</th>
+                                        <th>Giờ Khởi Hành</th>
+                                        <th>Giá Vé</th>
+                                        <th>Trạng Thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int stt = 1;
+                                    }
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@stt</td>
+                                            <td>
+                                                <span class="badge bg-secondary">@item.MaVe</span>
+                                            </td>
+                                            <td>
+                                                <strong>@item.TenKhachHang</strong>
+                                            </td>
+                                            <td>@item.SDT</td>
+                                            <td>
+                                                <span class="badge bg-warning text-dark">@item.SoGhe</span>
+                                            </td>
+                                            <td>
+                                                <span class="text-primary">@item.TuyenXe</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info">@item.GioKhoiHanh</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-success fs-6">
+                                                    @string.Format("{0:N0}đ", item.GiaVe)
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-success">@item.TrangThai</span>
+                                            </td>
+                                        </tr>
+                                        stt++;
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Tổng kết -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="alert alert-success">
+                                    <h6>📋 Tổng Kết:</h6>
+                                    <ul class="mb-0">
+                                        <li><strong>Tổng số vé:</strong> @ViewBag.TongVe vé</li>
+                                        <li><strong>Tổng doanh thu:</strong> @string.Format("{0:N0}đ", ViewBag.TongDoanhThu)</li>
+                                        <li><strong>Trung bình/vé:</strong> @(ViewBag.TongVe > 0 ? string.Format("{0:N0}đ", ViewBag.TongDoanhThu / ViewBag.TongVe) : "0đ")</li>
+                                        <li><strong>Số tuyến:</strong> @Model.Select(x => x.TuyenXe).Distinct().Count() tuyến</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nút xuất báo cáo -->
+                        <div class="text-center mt-3">
+                            <button type="button" class="btn btn-success me-2" onclick="window.print()">
+                                🖨️ In Báo Cáo
+                            </button>
+                            <button type="button" class="btn btn-info" onclick="exportToExcel()">
+                                📊 Xuất Excel
+                            </button>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning text-center">
+                            <h5>📊 Không có dữ liệu</h5>
+                            <p>Không có vé nào được đặt trong ngày @ViewBag.Ngay.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@@media print {
+    .btn, .card-header, .form-control, .alert {
+        display: none !important;
+    }
+
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .table {
+        border: 1px solid #000 !important;
+    }
+
+    .table th, .table td {
+        border: 1px solid #000 !important;
+    }
+}
+
+.badge {
+    font-size: 0.9em;
+}
+
+.table th {
+    font-weight: 600;
+}
+</style>
+
+<script>
+function exportToExcel() {
+    // Tạo bảng HTML để export
+    var table = document.querySelector('.table');
+    var html = table.outerHTML;
+
+    // Tạo file Excel
+    var blob = new Blob([html], { type: 'application/vnd.ms-excel' });
+    var url = window.URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'DanhSachVe_' + '@ViewBag.Ngay' + '.xls';
+    a.click();
+    window.URL.revokeObjectURL(url);
+}
+</script> 

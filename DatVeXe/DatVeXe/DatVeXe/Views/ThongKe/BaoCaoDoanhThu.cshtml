@@ -1,0 +1,166 @@
+﻿@model IEnumerable<DatVeXe.Models.BaoCaoDoanhThuViewModel>
+@{
+    ViewBag.Title = "Báo Cáo Doanh Thu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h3 class="mb-0">💰 Báo Cáo Doanh Thu</h3>
+                </div>
+                <div class="card-body">
+                    <!-- Form lọc -->
+                    <form method="get" class="mb-4">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label for="ngayTu" class="form-label">Từ ngày:</label>
+                                <input type="date" class="form-control" id="ngayTu" name="ngayTu" value="@ViewBag.NgayTu">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="ngayDen" class="form-label">Đến ngày:</label>
+                                <input type="date" class="form-control" id="ngayDen" name="ngayDen" value="@ViewBag.NgayDen">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="loaiThongKe" class="form-label">Loại thống kê:</label>
+                                <select class="form-control" id="loaiThongKe" name="loaiThongKe">
+                                    <option value="ngay" @(ViewBag.LoaiThongKe == "ngay" ? "selected" : "")>Theo ngày</option>
+                                    <option value="thang" @(ViewBag.LoaiThongKe == "thang" ? "selected" : "")>Theo tháng</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">&nbsp;</label>
+                                <button type="submit" class="btn btn-success w-100">🔍 Xem Báo Cáo</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    @if (Model != null && Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>STT</th>
+                                        <th>@(ViewBag.LoaiThongKe == "thang" ? "Tháng/Năm" : "Ngày")</th>
+                                        <th>Tổng Doanh Thu</th>
+                                        <th>Số Chuyến</th>
+                                        <th>Trung Bình/Chuyến</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int stt = 1;
+                                    }
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>@stt</td>
+                                            <td>
+                                                <span class="badge bg-primary fs-6">@item.NgayThang</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-success fs-6">
+                                                    @string.Format("{0:N0}đ", item.TongDoanhThu)
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info">@item.SoChuyen chuyến</span>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-warning text-dark">
+                                                    @string.Format("{0:N0}đ", item.TrungBinhChuyen)
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        stt++;
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Tổng kết -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="alert alert-success">
+                                    <h6>📊 Tổng Kết:</h6>
+                                    <ul class="mb-0">
+                                        <li><strong>Tổng doanh thu:</strong> @string.Format("{0:N0}đ", Model.Sum(x => x.TongDoanhThu))</li>
+                                        <li><strong>Tổng số chuyến:</strong> @Model.Sum(x => x.SoChuyen) chuyến</li>
+                                        <li><strong>Trung bình/ngày:</strong> @(Model.Any() ? string.Format("{0:N0}đ", Model.Sum(x => x.TongDoanhThu) / Model.Count()) : "0đ")</li>
+                                        <li><strong>Thời gian:</strong> @(ViewBag.LoaiThongKe == "thang" ? "Thống kê theo tháng" : "Thống kê theo ngày")</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Nút xuất báo cáo -->
+                        <div class="text-center mt-3">
+                            <button type="button" class="btn btn-success me-2" onclick="window.print()">
+                                🖨️ In Báo Cáo
+                            </button>
+                            <button type="button" class="btn btn-info" onclick="exportToExcel()">
+                                📊 Xuất Excel
+                            </button>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning text-center">
+                            <h5>📊 Không có dữ liệu</h5>
+                            <p>Không có dữ liệu doanh thu trong khoảng thời gian đã chọn.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@@media print {
+    .btn, .card-header, .form-control, .alert {
+        display: none !important;
+    }
+
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    .table {
+        border: 1px solid #000 !important;
+    }
+
+    .table th, .table td {
+        border: 1px solid #000 !important;
+    }
+}
+
+.badge {
+    font-size: 0.9em;
+}
+
+.table th {
+    font-weight: 600;
+}
+</style>
+
+<script>
+function exportToExcel() {
+    // Tạo bảng HTML để export
+    var table = document.querySelector('.table');
+    var html = table.outerHTML;
+
+    // Tạo file Excel
+    var blob = new Blob([html], { type: 'application/vnd.ms-excel' });
+    var url = window.URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'BaoCaoDoanhThu_' + '@ViewBag.LoaiThongKe' + '.xls';
+    a.click();
+    window.URL.revokeObjectURL(url);
+}
+</script> 

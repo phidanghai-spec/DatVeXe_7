@@ -1,0 +1,365 @@
+﻿@model DatVeXe.Models.User
+@{
+    ViewBag.Title = "Thông tin tài khoản";
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .profile-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+    }
+
+    .profile-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        position: relative;
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .profile-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        color: white;
+        font-weight: bold;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .profile-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .profile-subtitle {
+        color: #7f8c8d;
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    /* Cải thiện bố cục nút */
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+
+    .action-button {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 25px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        min-width: 140px;
+        justify-content: center;
+    }
+
+    .action-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        color: white;
+        text-decoration: none;
+    }
+
+    .action-button.secondary {
+        background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    }
+
+    .action-button.secondary:hover {
+        box-shadow: 0 8px 20px rgba(149, 165, 166, 0.4);
+    }
+
+    .stats-row {
+        display: flex;
+        justify-content: space-around;
+        margin: 30px 0;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 15px;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 24px;
+        font-weight: bold;
+        color: #667eea;
+        display: block;
+    }
+
+    .stat-label {
+        font-size: 12px;
+        color: #7f8c8d;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 5px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        margin-top: 30px;
+    }
+
+    .info-item {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 25px;
+        border-radius: 15px;
+        border-left: 4px solid #667eea;
+        transition: all 0.3s ease;
+    }
+
+        .info-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-left-color: #764ba2;
+        }
+
+    .info-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #667eea;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .info-value {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2c3e50;
+        word-break: break-word;
+    }
+
+    .info-icon {
+        width: 18px;
+        height: 18px;
+        opacity: 0.8;
+    }
+
+    .role-badge {
+        display: inline-block;
+        padding: 8px 16px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .welcome-banner {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        text-align: center;
+        border: 1px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .welcome-text {
+        font-size: 18px;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    /* Responsive cho mobile */
+    @@media (max-width: 768px) {
+        .action-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .action-button {
+            width: 200px;
+        }
+
+        .info-grid {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .stats-row {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .profile-card {
+            padding: 20px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .action-button {
+            width: 100%;
+            max-width: 250px;
+        }
+    }
+</style>
+
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                @(Model.FullName?.Substring(0, 1).ToUpper() ?? "U")
+            </div>
+            <h1 class="profile-title">@Model.FullName</h1>
+            <p class="profile-subtitle">Thành viên Vexere</p>
+        </div>
+
+        <!-- Nút hành động được sắp xếp lại -->
+        <div class="action-buttons">
+            <a href="@Url.Action("Edit", "Customer")" class="action-button">
+                <span>✏️</span>
+                Chỉnh sửa thông tin
+            </a>
+            <a href="@Url.Action("ChangePassword", "Customer")" class="action-button secondary">
+                <span>🔒</span>
+                Đổi mật khẩu
+            </a>
+        </div>
+
+        <div class="welcome-banner">
+            <p class="welcome-text">
+                🎉 Chào mừng bạn trở lại! Cảm ơn bạn đã tin tưởng sử dụng dịch vụ của chúng tôi.
+            </p>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-item">
+                <span class="stat-number">12</span>
+                <div class="stat-label">Chuyến đi</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">5⭐</span>
+                <div class="stat-label">Đánh giá</div>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">2</span>
+                <div class="stat-label">Năm thành viên</div>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">
+                    <span class="info-icon">👤</span>
+                    Tên đăng nhập
+                </div>
+                <div class="info-value">@Model.Username</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">
+                    <span class="info-icon">📧</span>
+                    Email
+                </div>
+                <div class="info-value">@Model.Email</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">
+                    <span class="info-icon">📱</span>
+                    Số điện thoại
+                </div>
+                <div class="info-value">@Model.PhoneNumber</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">
+                    <span class="info-icon">📍</span>
+                    Địa chỉ
+                </div>
+                <div class="info-value">@Model.Address</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">
+                    <span class="info-icon">📅</span>
+                    Ngày tham gia
+                </div>
+                <div class="info-value">Tháng 3, 2022</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Thêm hiệu ứng hover cho các thẻ thông tin
+    document.addEventListener('DOMContentLoaded', function () {
+        const infoItems = document.querySelectorAll('.info-item');
+
+        infoItems.forEach(item => {
+            item.addEventListener('mouseenter', function () {
+                this.style.background = 'rgba(102, 126, 234, 0.1)';
+            });
+
+            item.addEventListener('mouseleave', function () {
+                this.style.background = 'rgba(255, 255, 255, 0.8)';
+            });
+        });
+
+        // Thêm hiệu ứng cho nút hành động
+        const actionButtons = document.querySelectorAll('.action-button');
+        actionButtons.forEach(button => {
+            button.addEventListener('click', function (e) {
+                // Tạo hiệu ứng ripple
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+
+                this.appendChild(ripple);
+
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    });
+</script>

@@ -1,0 +1,100 @@
+﻿@using System.Web.Mvc.Html
+@model DatVeXe.Models.User
+@{
+    ViewBag.Title = "Đăng ký tài khoản ";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Sử dụng layout chính của bạn
+}
+<style>
+
+    .toggle-password {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        font-size: 20px;
+        color: #888;
+        user-select: none;
+        z-index: 2;
+    }
+
+        .toggle-password.active {
+            color: #42a5f5;
+        }
+</style>
+<div class="main-content" style="max-width: 500px; margin: 50px auto; background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; color: #1976D2; margin-bottom: 25px;">Đăng ký tài khoản </h2>
+
+    @if (ViewBag.SuccessMessage != null)
+    {
+        <div class="alert alert-success" style="background-color: #d4edda; border-color: #c3e6cb; color: #155724; padding: 10px; border-radius: 10px; margin-bottom: 15px;">
+            @ViewBag.SuccessMessage
+        </div>
+    }
+
+    @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label for="Username" style="display: block; color: #666; font-size: 14px; margin-bottom: 8px;">Tên đăng nhập:</label>
+            <input type="text" id="Username" name="Username" class="form-input" placeholder="Nhập tên đăng nhập" required />
+            @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger", style = "color: red; font-size: 12px;" })
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px; position: relative;">
+            <label for="Password" style="display: block; color: #666; font-size: 14px; margin-bottom: 8px;">Mật khẩu:</label>
+            <div style="position: relative;">
+                <input type="password" id="Password" name="Password" class="form-input" placeholder="Nhập mật khẩu" required />
+                <span class="toggle-password" toggle="#Password">&#128065;</span>
+            </div>
+            @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger", style = "color: red; font-size: 12px;" })
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label for="FullName" style="display: block; color: #666; font-size: 14px; margin-bottom: 8px;">Họ tên:</label>
+            <input type="text" id="FullName" name="FullName" class="form-input" placeholder="Nhập họ tên đầy đủ" required />
+            @Html.ValidationMessageFor(model => model.FullName, "", new { @class = "text-danger", style = "color: red; font-size: 12px;" })
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label for="PhoneNumber" style="display: block; color: #666; font-size: 14px; margin-bottom: 8px;">Số điện thoại:</label>
+            <input type="tel" id="PhoneNumber" name="PhoneNumber" class="form-input" placeholder="Nhập số điện thoại" required />
+            @Html.ValidationMessageFor(model => model.PhoneNumber, "", new { @class = "text-danger", style = "color: red; font-size: 12px;" })
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label for="Email" style="display: block; color: #666; font-size: 14px; margin-bottom: 8px;">Email:</label>
+            <input type="email" id="Email" name="Email" class="form-input" placeholder="Nhập địa chỉ email" required />
+            @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger", style = "color: red; font-size: 12px;" })
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label for="Address" style="display: block; color: #666; font-size: 14px; margin-bottom: 8px;">Địa chỉ (tùy chọn):</label>
+            <input type="text" id="Address" name="Address" class="form-input" placeholder="Nhập địa chỉ của bạn" />
+            @Html.ValidationMessageFor(model => model.Address, "", new { @class = "text-danger", style = "color: red; font-size: 12px;" })
+        </div>
+        <button type="submit" class="search-btn" style="width: 100%; padding: 12px; font-size: 18px; border-radius: 5px;">Đăng ký</button>
+    }
+    <p style="text-align: center; margin-top: 20px; font-size: 14px;">
+        Đã có tài khoản? @Html.ActionLink("Đăng nhập ngay", "Login", "Account")
+    </p>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.toggle-password').forEach(function (eye) {
+            eye.addEventListener('click', function () {
+                var input = document.querySelector(this.getAttribute('toggle'));
+                if (input.type === "password") {
+                    input.type = "text";
+                    this.classList.add('active');
+                } else {
+                    input.type = "password";
+                    this.classList.remove('active');
+                }
+            });
+        });
+    </script>
+    @Scripts.Render("~/bundles/jqueryval")
+}

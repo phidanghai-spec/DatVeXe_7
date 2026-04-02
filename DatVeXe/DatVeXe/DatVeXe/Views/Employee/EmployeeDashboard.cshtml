@@ -1,0 +1,81 @@
+﻿@{
+    ViewBag.Title = "Bảng điều khiển Nhân viên";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Styles {
+    <style>
+        .main-content {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+    </style>
+}
+
+<div class="main-content">
+    <h2 style="color: #1976D2; text-align: center; margin-bottom: 25px;">
+        @ViewBag.Message
+    </h2>
+
+    <p style="text-align: center; font-size: 1.1em; color: #555;">
+        Chào mừng bạn đến với bảng điều khiển dành cho nhân viên. Tại đây, bạn có thể thực hiện các tác vụ quản lý và hỗ trợ khách hàng.
+    </p>
+
+    <div class="dashboard-widgets" style="display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 40px;">
+
+        <div class="widget-card" style="background-color: #e0f7fa; border-left: 5px solid #00bcd4; border-radius: 8px; padding: 20px; margin: 15px; flex: 1; min-width: 280px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <h4 style="color: #00838f; margin-bottom: 10px;">Tổng số đơn hàng</h4>
+            <p style="font-size: 2em; font-weight: bold; color: #00bcd4;">1200</p>
+            <p style="color: #666;">trong tháng này</p>
+        </div>
+
+        <div class="widget-card" style="background-color: #e8f5e9; border-left: 5px solid #4caf50; border-radius: 8px; padding: 20px; margin: 15px; flex: 1; min-width: 280px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <h4 style="color: #2e7d32; margin-bottom: 10px;">Vé đã xác nhận</h4>
+            <p style="font-size: 2em; font-weight: bold; color: #4caf50;">850</p>
+            <p style="color: #666;">trong hôm nay</p>
+        </div>
+
+        <div class="widget-card" style="background-color: #fff3e0; border-left: 5px solid #ff9800; border-radius: 8px; padding: 20px; margin: 15px; flex: 1; min-width: 280px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <h4 style="color: #ef6c00; margin-bottom: 10px;">Đơn hàng cần xử lý</h4>
+            <p style="font-size: 2em; font-weight: bold; color: #ff9800;">75</p>
+            <p style="color: #666;">đang chờ</p>
+        </div>
+
+    </div>
+
+    <div class="employee-actions" style="margin-top: 50px; text-align: center;">
+        <h3 style="color: #1976D2; margin-bottom: 30px;">Các chức năng quản lý chính</h3>
+
+        <div class="action-buttons" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 20px;">
+            <a href="#" class="action-btn" style="background-color: #2196F3; color: white; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: background-color 0.3s ease;">Quản lý Đặt vé</a>
+            <a href="#" class="action-btn" style="background-color: #4CAF50; color: white; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: background-color 0.3s ease;">Xác nhận Thanh toán</a>
+            <a href="#" class="action-btn" style="background-color: #FFC107; color: #333; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: background-color 0.3s ease;">Hỗ trợ Khách hàng</a>
+            <a href="#" class="action-btn" style="background-color: #9C27B0; color: white; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: background-color 0.3s ease;">Quản lý Chuyến xe</a>
+            <a href="#" class="action-btn" style="background-color: #F44336; color: white; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: background-color 0.3s ease;">Xem Báo cáo</a>
+        </div>
+
+        <div style="margin-top: 50px; font-size: 0.9em; color: #777;">
+            <p>Để thêm các chức năng chi tiết, bạn sẽ cần tạo các Controller và View riêng cho từng tác vụ.</p>
+            <p>Ví dụ: Để quản lý đặt vé, bạn có thể tạo một <code>OrderController</code> với các action như <code>Index</code>, <code>Details</code>, <code>Edit</code>...</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.action-btn').forEach(button => {
+            button.addEventListener('mouseover', () => {
+                button.style.transform = 'translateY(-3px)';
+                button.style.boxShadow = '0 6px 12px rgba(0,0,0,0.2)';
+            });
+            button.addEventListener('mouseout', () => {
+                button.style.transform = 'translateY(0)';
+                button.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+            });
+        });
+    </script>
+}

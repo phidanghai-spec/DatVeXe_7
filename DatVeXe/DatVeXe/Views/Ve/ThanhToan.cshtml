@@ -1,0 +1,14 @@
+@{
+    ViewBag.Title = "Thanh toán";
+    var veId = ViewBag.VeId as string;
+    var soGhe = ViewBag.SoGhe as string;
+}
+<h2>Thanh toán đặt vé</h2>
+<p>Vui lòng quét mã QR bên dưới để thanh toán:</p>
+<div style="margin: 20px 0;">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=THANHTOAN_VE_@veId" alt="QR Code" />
+</div>
+<p>Ghế bạn chọn: <b>@soGhe</b></p>
+<form method="post">
+    <button type="submit" name="confirm" value="1" class="btn btn-success">Tôi đã thanh toán</button>
+</form> 

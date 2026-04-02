@@ -1,0 +1,46 @@
+﻿@model IEnumerable<DatVeXe.Models.TuyenXe>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.DiemDi)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DiemDen)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.KhoangCach)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.DiemDi)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DiemDen)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.KhoangCach)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id = item.MaTuyen.Trim() }) |
+            @Html.ActionLink("Details", "Details", new { id = item.MaTuyen.Trim() }) |
+            @Html.ActionLink("Delete", "Delete", new { id = item.MaTuyen.Trim() })
+        </td>
+    </tr>
+}
+
+</table>

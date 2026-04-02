@@ -1,0 +1,108 @@
+@model DatVeXe.Models.TaoDatVeViewModel
+@{
+    ViewBag.Title = "Thêm Đặt Vé Mới";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="main-content" style="padding:20px; max-width:700px; margin:0 auto;">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px;">
+        @Html.ActionLink("← Quay lại", "Index", "DatVe", null, new { style = "color:#666; text-decoration:none; font-size:14px;" })
+        <h2 style="color:#1976D2; margin:0;">🎫 Thêm Đặt Vé Mới</h2>
+    </div>
+
+    <div style="background:#fff; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.08); padding:28px;">
+        @using (Html.BeginForm("Create", "DatVe", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "text-danger", style = "color:red; margin-bottom:15px; display:block;" })
+
+            @* Khách hàng *@
+            <div style="margin-bottom:20px;">
+                <label style="display:block; font-weight:600; color:#444; margin-bottom:8px;">
+                    👤 Khách hàng <span style="color:red;">*</span>
+                </label>
+                @Html.DropDownListFor(m => m.MaKH,
+                    new SelectList(Model.DanhSachKhachHang, "Value", "Text", Model.MaKH),
+                    "-- Chọn khách hàng --",
+                    new { @class = "form-input", id = "MaKH" })
+                @Html.ValidationMessageFor(m => m.MaKH, "", new { style = "color:red; font-size:12px;" })
+            </div>
+
+            @* Chuyến xe *@
+            <div style="margin-bottom:20px;">
+                <label style="display:block; font-weight:600; color:#444; margin-bottom:8px;">
+                    🚌 Chuyến xe <span style="color:red;">*</span>
+                </label>
+                @Html.DropDownListFor(m => m.MaChuyen,
+                    new SelectList(Model.DanhSachChuyenXe, "Value", "Text", Model.MaChuyen),
+                    "-- Chọn chuyến xe --",
+                    new { @class = "form-input", id = "MaChuyen", onchange = "taiGheTrong(this.value)" })
+                @Html.ValidationMessageFor(m => m.MaChuyen, "", new { style = "color:red; font-size:12px;" })
+            </div>
+
+            @* Số ghế *@
+            <div style="margin-bottom:20px;">
+                <label style="display:block; font-weight:600; color:#444; margin-bottom:8px;">
+                    💺 Số ghế <span style="color:red;">*</span>
+                </label>
+                @{
+                    var gheTrongItems = (Model.SoGheTrong ?? new List<string>())
+                        .Select(g => new SelectListItem { Value = g, Text = "Ghế " + g });
+                }
+                @Html.DropDownListFor(m => m.SoGhe,
+                    new SelectList(gheTrongItems, "Value", "Text", Model.SoGhe),
+                    "-- Chọn ghế --",
+                    new { @class = "form-input", id = "SoGhe" })
+                @Html.ValidationMessageFor(m => m.SoGhe, "", new { style = "color:red; font-size:12px;" })
+                <div style="font-size:12px; color:#888; margin-top:4px;">* Chọn chuyến xe trước để xem ghế trống.</div>
+            </div>
+
+            @* Nhân viên phụ trách *@
+            <div style="margin-bottom:28px;">
+                <label style="display:block; font-weight:600; color:#444; margin-bottom:8px;">👷 Nhân viên phụ trách (tuỳ chọn)</label>
+                @Html.DropDownListFor(m => m.MaNV,
+                    new SelectList(Model.DanhSachNhanVien, "Value", "Text", Model.MaNV),
+                    "-- Để trống (tự gán theo tài khoản đang đăng nhập) --",
+                    new { @class = "form-input", id = "MaNV" })
+            </div>
+
+            <div style="display:flex; gap:12px;">
+                <button type="submit" class="search-btn" style="padding:12px 30px; font-size:16px;" id="btnTaoDatVe">
+                    ✅ Tạo Đặt Vé
+                </button>
+                @Html.ActionLink("Hủy", "Index", "DatVe", null, new { style = "padding:12px 20px; border:1px solid #ccc; border-radius:8px; color:#666; text-decoration:none;" })
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function taiGheTrong(maChuyen) {
+            var soGheSelect = document.getElementById('SoGhe');
+            soGheSelect.innerHTML = '<option value="">Đang tải...</option>';
+
+            if (!maChuyen) {
+                soGheSelect.innerHTML = '<option value="">-- Chọn ghế --</option>';
+                return;
+            }
+
+            // Gọi AJAX để lấy ghế trống
+            fetch('/DatVe/GetGheTrong?maChuyen=' + encodeURIComponent(maChuyen))
+                .then(function (response) { return response.json(); })
+                .then(function (data) {
+                    soGheSelect.innerHTML = '<option value="">-- Chọn ghế --</option>';
+                    data.forEach(function (ghe) {
+                        var opt = document.createElement('option');
+                        opt.value = ghe;
+                        opt.text = 'Ghế ' + ghe;
+                        soGheSelect.appendChild(opt);
+                    });
+                })
+                .catch(function () {
+                    soGheSelect.innerHTML = '<option value="">-- Lỗi tải ghế --</option>';
+                });
+        }
+    </script>
+    @Scripts.Render("~/bundles/jqueryval")
+}

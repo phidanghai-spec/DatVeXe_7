@@ -1,0 +1,44 @@
+﻿@model IEnumerable<DatVeXe.Models.ChuyenXe>
+@{
+    ViewBag.Title = "Danh sách chuyến xe";
+}
+
+<h2>Lọc chuyến xe</h2>
+<form method="get" action="@Url.Action("Filter", "ChuyenXe")">
+    <input type="text" name="diemDi" placeholder="Điểm đi" />
+    <input type="text" name="diemDen" placeholder="Điểm đến" />
+    <input type="number" name="giaMin" placeholder="Giá vé từ" min="0" step="1000" />
+    <input type="number" name="giaMax" placeholder="Giá vé đến" min="0" step="1000" />
+    <input type="date" name="ngayDi" />
+    <button type="submit">Lọc</button>
+</form>
+
+<h2>Danh sách chuyến xe</h2>
+<table border="1" cellpadding="5" cellspacing="0">
+    <tr>
+        <th>Mã chuyến</th>
+        <th>Điểm đi</th>
+        <th>Điểm đến</th>
+        <th>Ngày đi</th>
+        <th>Giá vé</th>
+        <th>Trạng thái</th>
+    </tr>
+    @if (!Model.Any())
+    {
+        <tr><td colspan="6">Không tìm thấy chuyến xe phù hợp.</td></tr>
+    }
+    else
+    {
+        foreach (var cx in Model)
+        {
+            <tr>
+                <td>@cx.MaChuyen</td>
+                <td>@(cx.TuyenXe != null ? cx.TuyenXe.DiemDi : "")</td>
+                <td>@(cx.TuyenXe != null ? cx.TuyenXe.DiemDen : "")</td>
+                <td>@(cx.NgayDi?.ToString("dd/MM/yyyy") ?? "")</td>
+                <td>@(cx.Gia.HasValue ? string.Format("{0:N0}đ", cx.Gia) : "")</td>
+                <td>@cx.TrangThai</td>
+            </tr>
+        }
+    }
+</table>

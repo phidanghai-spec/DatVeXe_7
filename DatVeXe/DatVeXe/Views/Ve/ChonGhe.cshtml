@@ -1,0 +1,115 @@
+@{
+    ViewBag.Title = "Chọn ghế";
+    var maChuyen = ViewBag.MaChuyen as string;
+    var chuyenXe = ViewBag.ChuyenXe as DatVeXe.Models.ChuyenXe;
+    var bookedSeats = ViewBag.BookedSeats as List<string> ?? new List<string>();
+    int soLuongGhe = (int)ViewBag.SoLuongGhe;
+    var allSeats = Enumerable.Range(1, soLuongGhe).Select(i => $"A{i:D2}").ToList();
+}
+
+<div style="max-width: 800px; margin: 0 auto; padding: 20px;">
+    <h2 style="color: #1976D2; margin-bottom: 20px;">Chọn ghế cho chuyến xe</h2>
+    
+    @if (chuyenXe != null)
+    {
+        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 30px;">
+            <h3 style="color: #333; margin-bottom: 15px;">
+                @(chuyenXe.TuyenXe != null ? chuyenXe.TuyenXe.DiemDi + " → " + chuyenXe.TuyenXe.DiemDen : "Thông tin tuyến")
+            </h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <strong>Mã chuyến:</strong> @chuyenXe.MaChuyen<br>
+                    <strong>Giờ khởi hành:</strong> @(chuyenXe.GioKhoiHanh ?? "Chưa cập nhật")<br>
+                    <strong>Giá vé:</strong> @string.Format("{0:N0}đ", chuyenXe.Gia)
+                </div>
+                <div>
+                    <strong>Ghế còn trống:</strong> @(soLuongGhe - bookedSeats.Count) / @soLuongGhe<br>
+                    <strong>Trạng thái:</strong> 
+                    @if (!string.IsNullOrEmpty(chuyenXe.TrangThai))
+                    {
+                        <span style="color: green;">@chuyenXe.TrangThai</span>
+                    }
+                    else
+                    {
+                        <span style="color: orange;">Chưa cập nhật</span>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+    <form method="post">
+        <h3 style="color: #333; margin-bottom: 15px;">Chọn ghế ngồi:</h3>
+        <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; max-width: 600px; margin-bottom: 30px;">
+            @foreach (var seat in allSeats)
+            {
+                var isBooked = bookedSeats.Contains(seat);
+                <div style="text-align: center;">
+                    <input type="radio" name="soGhe" value="@seat" id="@seat" @(isBooked ? "disabled" : "") required 
+                           style="display: none;" />
+                    <label for="@seat" style="
+                        display: inline-block; 
+                        width: 45px; 
+                        height: 45px; 
+                        line-height: 45px; 
+                        text-align: center; 
+                        border: 2px solid #ddd; 
+                        border-radius: 6px; 
+                        cursor: pointer; 
+                        font-weight: bold;
+                        font-size: 12px;
+                        @(isBooked ? "background-color: #ffebee; color: #d32f2f; border-color: #d32f2f;" : "background-color: #e3f2fd; color: #1976d2;")
+                        @(isBooked ? "" : "transition: all 0.3s ease;")
+                    ">
+                        @seat
+                    </label>
+                </div>
+            }
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 10px;">
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <div style="width: 20px; height: 20px; background-color: #e3f2fd; border: 2px solid #1976d2; border-radius: 4px;"></div>
+                    <span>Còn trống</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <div style="width: 20px; height: 20px; background-color: #ffebee; border: 2px solid #d32f2f; border-radius: 4px;"></div>
+                    <span>Đã đặt</span>
+                </div>
+            </div>
+        </div>
+        
+        <button type="submit" style="
+            background-color: #1976d2; 
+            color: white; 
+            padding: 12px 30px; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        " onmouseover="this.style.backgroundColor='#1565c0'" onmouseout="this.style.backgroundColor='#1976d2'">
+            Tiếp tục đặt vé
+        </button>
+    </form>
+</div>
+
+<script>
+    // Thêm hiệu ứng hover cho ghế còn trống
+    document.querySelectorAll('input[type="radio"]:not([disabled]) + label').forEach(label => {
+        label.addEventListener('mouseenter', function() {
+            if (!this.previousElementSibling.disabled) {
+                this.style.backgroundColor = '#bbdefb';
+                this.style.transform = 'scale(1.05)';
+            }
+        });
+        
+        label.addEventListener('mouseleave', function() {
+            if (!this.previousElementSibling.disabled) {
+                this.style.backgroundColor = '#e3f2fd';
+                this.style.transform = 'scale(1)';
+            }
+        });
+    });
+</script> 
