@@ -1,4 +1,4 @@
-﻿using DatVeXe.Models;
+using DatVeXe.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -228,6 +228,7 @@ namespace DatVeXe.Controllers
                                       .Select(v => new BookingHistoryViewModel
                                       {
                                           MaVe = v.MaVe,
+                                          MaChuyen = v.MaChuyen,
                                           TripRoute = v.ChuyenXe.TuyenXe.DiemDi + " → " + v.ChuyenXe.TuyenXe.DiemDen,
                                           DepartureTime = v.ChuyenXe.GioKhoiHanh,
                                           SeatNumber = v.SoGhe,

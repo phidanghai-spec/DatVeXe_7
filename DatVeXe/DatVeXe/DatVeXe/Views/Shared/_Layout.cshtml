@@ -202,49 +202,6 @@
     <!-- Bootstrap JavaScript -->
     <script src="~/Scripts/jquery-3.7.0.min.js"></script>
     <script src="~/Scripts/bootstrap.bundle.min.js"></script>
-
-    <script>
-        // Đảm bảo dropdown hoạt động với JavaScript thuần
-        document.addEventListener('DOMContentLoaded', function () {
-            console.log('DOM loaded');
-
-            var dropdownToggles = document.querySelectorAll('.dropdown-toggle');
-            console.log('Dropdown elements found:', dropdownToggles.length);
-
-            dropdownToggles.forEach(function (toggle) {
-                toggle.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    console.log('Dropdown clicked');
-
-                    var dropdownMenu = this.nextElementSibling;
-                    if (dropdownMenu && dropdownMenu.classList.contains('dropdown-menu')) {
-                        // Đóng tất cả dropdown khác
-                        document.querySelectorAll('.dropdown-menu').forEach(function (menu) {
-                            if (menu !== dropdownMenu) {
-                                menu.classList.remove('show');
-                            }
-                        });
-
-                        // Toggle dropdown hiện tại
-                        dropdownMenu.classList.toggle('show');
-                        console.log('Dropdown toggled');
-                    }
-                });
-            });
-
-            // Đóng dropdown khi click ra ngoài
-            document.addEventListener('click', function (e) {
-                if (!e.target.closest('.dropdown')) {
-                    document.querySelectorAll('.dropdown-menu').forEach(function (menu) {
-                        menu.classList.remove('show');
-                    });
-                }
-            });
-        });
-    </script>
-    <!-- Bootstrap JavaScript -->
-    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
-    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
     <script src="~/Content/HomePage/DatVeXeHomePage.js"></script>
     @RenderSection("Scripts", required: false)
 </body>

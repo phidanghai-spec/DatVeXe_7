@@ -8,6 +8,9 @@ namespace DatVeXe.Models
         [Display(Name = "Mã Vé")]
         public string MaVe { get; set; }
 
+        [Display(Name = "Mã Tuyến")]
+        public string MaChuyen { get; set; }
+
         [Display(Name = "Tuyến Đường")]
         public string TripRoute { get; set; } // e.g., "Sài Gòn → Đà Lạt"
 

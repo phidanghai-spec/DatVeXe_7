@@ -1,4 +1,4 @@
-﻿@model IEnumerable<DatVeXe.Models.BookingHistoryViewModel>
+@model IEnumerable<DatVeXe.Models.BookingHistoryViewModel>
 @{
     ViewBag.Title = "Lịch sử đặt vé của tôi";
     Layout = "~/Views/Shared/_Layout.cshtml";
@@ -274,7 +274,7 @@
                     <div class="ticket-details">
                         <p>
                             <span class="detail-icon">#</span>
-                            <strong>Mã vé:</strong> @ticket.MaVe
+                            <strong>Mã vé (Mã chuyến):</strong> @ticket.MaVe (@ticket.MaChuyen)
                         </p>
                         <p>
                             <span class="detail-icon">⏰</span>

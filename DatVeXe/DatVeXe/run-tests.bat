@@ -70,5 +70,3 @@ echo.
 echo Để chạy Selenium tests (VeBookingIntegrationTests):
 echo   - Đảm bảo IIS Express đang chạy project
 echo   - Chạy: dotnet test DatVeXe.Tests.csproj --testmethod VeBookingIntegrationTests
-echo.
-pause

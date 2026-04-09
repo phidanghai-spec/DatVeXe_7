@@ -183,10 +183,7 @@ namespace DatVeXe.Controllers
             }
             catch (System.Data.Entity.Infrastructure.DbUpdateException ex)
             {
-                // Log the exception (ex.InnerException, ex.Message)
-                // Perhaps check for specific inner exceptions
-                TempData["ErrorMessage"] = "Không thể xóa chuyến xe vì có lỗi liên quan đến dữ liệu. Vui lòng kiểm tra lại.";
-                // Optionally, return to a view with more details
+                TempData["ErrorMessage"] = "Không thể xóa chuyến xe vì ràng buộc dữ liệu: " + ex.Message;
                 return RedirectToAction("TripManagement");
             }
             catch (Exception ex)

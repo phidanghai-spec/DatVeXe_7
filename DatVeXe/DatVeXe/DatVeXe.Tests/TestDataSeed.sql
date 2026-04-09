@@ -148,3 +148,6 @@ UNION ALL
 SELECT 'ThanhToan',         COUNT(*)             FROM ThanhToan WHERE MaTT = 'TT01'
 UNION ALL
 SELECT 'Ve',                COUNT(*)             FROM Ve        WHERE MaVe = 'VE0001';
+
+-- Them data cho nhan vien
+IF NOT EXISTS (SELECT 1 FROM NhanVien WHERE MaNV = 'NV02') INSERT INTO NhanVien (MaNV, Ten, SDT, Email, ChucVu, TenDangNhap, MatKhau) VALUES ('NV02', N'Employee Test', '0900000002', 'emp@datvexe.vn', 'Employee', 'employee_test', '123456');

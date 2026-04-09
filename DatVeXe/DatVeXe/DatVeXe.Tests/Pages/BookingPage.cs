@@ -36,11 +36,41 @@ namespace DatVeXe.Tests.Pages
             return true;
         }
 
-        /// <summary>Vào thẳng trang đặt vé với mã chuyến cụ thể (dùng TestData.json)</summary>
+        /// <summary>Vào thẳng trang đặt vé với mã chuyến cụ thể hoặc tự tìm chuyến mới nhất nếu rỗng</summary>
         public void GoToTripBooking(string maChuyen)
         {
+            if (maChuyen == "CHU01") // Tìm chuyến có ghế
+            {
+                _driver.Navigate().GoToUrl(_baseUrl + "/Home/Index"); // Customer ko có quyền vào Admin
+                Thread.Sleep(1500);
+                
+                var routeLinks = _driver.FindElements(By.CssSelector(".route-card"));
+                System.Collections.Generic.List<string> ids = new System.Collections.Generic.List<string>();
+                foreach(var r in routeLinks) {
+                    string href = r.GetAttribute("href");
+                    if (string.IsNullOrEmpty(href)) continue;
+                    int idx = href.IndexOf("maChuyen=", System.StringComparison.OrdinalIgnoreCase);
+                    if (idx > -1) {
+                        string val = href.Substring(idx + 9);
+                        int ampIdx = val.IndexOf('&');
+                        if (ampIdx > -1) val = val.Substring(0, ampIdx);
+                        ids.Add(val);
+                    }
+                }
+                
+                string foundId = "CHU01";
+                foreach(var id in ids) {
+                    _driver.Navigate().GoToUrl(_baseUrl + $"/Ticket/Book?maChuyen={id}");
+                    Thread.Sleep(1000);
+                    var seats = _driver.FindElements(By.CssSelector(".seat.available"));
+                    if (seats.Count > 0) {
+                        return; // Found a trip with seats, we are already on the page!
+                    }
+                }
+                throw new System.Exception("Không tìm thấy chức năng đặt vé hoặc không có ghế trống trên toàn chuyến xe!");
+            }
             _driver.Navigate().GoToUrl(_baseUrl + $"/Ticket/Book?maChuyen={maChuyen}");
-            Thread.Sleep(1500);
+            Thread.Sleep(2000);
         }
 
         /// <summary>Chọn ghế đầu tiên còn trống trong sơ đồ chỗ ngồi</summary>
@@ -49,8 +79,10 @@ namespace DatVeXe.Tests.Pages
             var seats = _driver.FindElements(By.CssSelector(".seat.available"));
             if (seats.Count == 0) return false;
             // Dùng JS click để chống lỗi ElementClickIntercepted
+            ((IJavaScriptExecutor)_driver).ExecuteScript("arguments[0].scrollIntoView(true);", seats[0]);
+            Thread.Sleep(500);
             ((IJavaScriptExecutor)_driver).ExecuteScript("arguments[0].click();", seats[0]);
-            Thread.Sleep(800);
+            Thread.Sleep(1000); // Làm chậm lại cho giáo viên nhìn thấy ghế đã chọn
             return true;
         }
 
@@ -77,8 +109,10 @@ namespace DatVeXe.Tests.Pages
         public void SubmitBooking()
         {
             var btn = _driver.FindElement(By.Id("bookButton"));
+            ((IJavaScriptExecutor)_driver).ExecuteScript("arguments[0].scrollIntoView(true);", btn);
+            Thread.Sleep(1000); // Làm chậm nút xác nhận thanh toán
             ((IJavaScriptExecutor)_driver).ExecuteScript("arguments[0].click();", btn);
-            Thread.Sleep(2000);
+            Thread.Sleep(3000); // Chờ load VNPay
         }
 
         /// <summary>Xác nhận thanh toán FakeVNPay (bấm nút "Đã thanh toán")</summary>

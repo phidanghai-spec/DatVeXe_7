@@ -47,8 +47,13 @@ namespace DatVeXe.Tests.Pages
             var btnList = _driver.FindElements(By.CssSelector("form[action*='CancelBooking'] button"));
             if (btnList.Count == 0) return false;
 
-            btnList[0].Click();
-            Thread.Sleep(800);
+            // Kéo nút bấm vào trung tâm màn hình để giáo viên thấy rõ ràng hành động
+            ((IJavaScriptExecutor)_driver).ExecuteScript("arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});", btnList[0]);
+            Thread.Sleep(2000); // Cố tình delay 2s để thấy đang chuẩn bị click nút Hủy
+
+            // Thực hiện Click bằng JavaScript để 100% xuyên qua các layer chặn (như Footer, Modal)
+            ((IJavaScriptExecutor)_driver).ExecuteScript("arguments[0].click();", btnList[0]);
+            Thread.Sleep(1000);
 
             // Xác nhận Confirm Alert
             try
@@ -61,11 +66,18 @@ namespace DatVeXe.Tests.Pages
             catch { return false; }
         }
 
-        /// <summary>Kiểm tra thông báo Success sau khi hủy vé</summary>
-        public bool HasSuccessMessage()
+        /// <summary>Lấy nội dung thông báo thành công</summary>
+        public string? GetSuccessMessage()
         {
             var alerts = _driver.FindElements(By.CssSelector(".alert-success"));
-            return alerts.Count > 0;
+            return alerts.Count > 0 ? alerts[0].Text : null;
+        }
+
+        /// <summary>Lấy nội dung thông báo lỗi (ví dụ không cho hủy)</summary>
+        public string? GetErrorMessage()
+        {
+            var alerts = _driver.FindElements(By.CssSelector(".alert-danger"));
+            return alerts.Count > 0 ? alerts[0].Text : null;
         }
     }
 }

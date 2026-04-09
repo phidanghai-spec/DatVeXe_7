@@ -74,7 +74,7 @@ namespace DatVeXe.Controllers
                     // Tạo mới tài khoản admin
                     db.NhanViens.Add(new NhanVien
                     {
-                        MaNV = "NV01",
+                        MaNV = "NV" + Guid.NewGuid().ToString().Substring(0, 8),
                         Ten = "Administrator",
                         TenDangNhap = "admin",
                         MatKhau = "adminpassword",
@@ -88,6 +88,38 @@ namespace DatVeXe.Controllers
                 {
                     // Sửa ChucVu nếu bị lưu sai (ví dụ "Quan ly" thay vì "Admin")
                     admin.ChucVu = "Admin";
+                    db.SaveChanges();
+                }
+
+                var employee = db.NhanViens.FirstOrDefault(x => x.TenDangNhap == "employee_test");
+                if (employee == null)
+                {
+                    db.NhanViens.Add(new NhanVien
+                    {
+                        MaNV = "NV" + Guid.NewGuid().ToString().Substring(0, 8),
+                        Ten = "Test Employee",
+                        TenDangNhap = "employee_test",
+                        MatKhau = "123456",
+                        ChucVu = "Employee",
+                        Email = "employee@example.com",
+                        SDT = "0999999999"
+                    });
+                    db.SaveChanges();
+                }
+
+                var customer = db.KhachHangs.FirstOrDefault(x => x.TenDangNhap == "duy");
+                if (customer == null)
+                {
+                    db.KhachHangs.Add(new KhachHang
+                    {
+                        MaKH = "KH" + Guid.NewGuid().ToString().Substring(0, 8),
+                        Ten = "Trần Đăng Duy",
+                        TenDangNhap = "duy",
+                        MatKhau = "12345678",
+                        Email = "duy@gmail.com",
+                        SDT = "0901234567",
+                        DiaChi = "TPHCM"
+                    });
                     db.SaveChanges();
                 }
             }
@@ -127,7 +159,7 @@ namespace DatVeXe.Controllers
                     }
 
                     // Tạo mã khách hàng mới (ví dụ: KH001, KH002,...)
-                    string newMaKH = "KH" + (db.KhachHangs.Count() + 1).ToString("D3");
+                    string newMaKH = "KH" + Guid.NewGuid().ToString("N").Substring(0, 8).ToUpper();
 
                     var kh = new KhachHang
                     {
